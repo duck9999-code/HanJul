@@ -93,7 +93,7 @@ function App() {
 
   const fetchReviews = async () => {
     try {
-      const res = await axios.get('http://localhost:8080/api/reviews');
+      const res = await axios.get('https://hanjul-7kss.onrender.com/api/reviews');
       setReviews(res.data);
     } catch (err) { console.error("데이터 로드 실패:", err); }
   };
@@ -147,7 +147,7 @@ function App() {
     try {
       const finalAuthor = isAnonymous ? '익명 사용자' : `${currentUser.nickname}(${maskId(currentUser.id)})`;
       
-      await axios.post('http://localhost:8080/api/reviews', { 
+      await axios.post('https://hanjul-7kss.onrender.com/api/reviews', { 
         title, review, rating: Number(rating), author: finalAuthor, platform, 
         likesCount: 0, dislikesCount: 0,
         likeCount: 0, dislikeCount: 0
@@ -179,7 +179,7 @@ function App() {
         if (updatedData.dislikeCount !== undefined) updatedData.dislikeCount += 1;
       }
 
-      await axios.post('http://localhost:8080/api/reviews', updatedData);
+      await axios.post('https://hanjul-7kss.onrender.com/api/reviews', updatedData);
       localStorage.setItem(reactionKey, type); 
       fetchReviews();
       showToast(type === 'like' ? '👍 좋아요를 눌렀습니다!' : '👎 싫어요를 반영했습니다.');
@@ -196,7 +196,7 @@ function App() {
 
     const commentAuthor = `${currentUser.nickname}(${maskId(currentUser.id)})`;
     try {
-      await axios.post(`http://localhost:8080/api/reviews/${reviewId}/comments`, { author: commentAuthor, text: commentText });
+      await axios.post(`https://hanjul-7kss.onrender.com/api/reviews/${reviewId}/comments`, { author: commentAuthor, text: commentText });
       setCommentInputs({ ...commentInputs, [reviewId]: '' }); fetchReviews(); showToast('💬 댓글이 등록되었습니다.');
     } catch (err) {
       setReviews(reviews.map(r => r.id === reviewId ? { ...r, comments: [...(r.comments || []), { author: commentAuthor, text: commentText, id: Date.now() }] } : r));
@@ -326,7 +326,7 @@ function App() {
 
   const handleDeleteTrigger = (id) => {
     openModal('이 리뷰를 정말 삭제하시겠습니까?', 'confirm', async () => {
-      try { await axios.delete(`http://localhost:8080/api/reviews/${id}`); fetchReviews(); showToast('🗑️ 리뷰가 삭제되었습니다.'); }
+      try { await axios.delete(`https://hanjul-7kss.onrender.com/api/reviews/${id}`); fetchReviews(); showToast('🗑️ 리뷰가 삭제되었습니다.'); }
       catch (err) { openModal('리뷰 삭제에 실패했습니다.', 'alert'); }
     });
   };
