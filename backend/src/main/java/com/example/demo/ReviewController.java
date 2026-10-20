@@ -6,8 +6,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/reviews")
 @CrossOrigin(origins = {
-        "http://localhost:3000",
-        "https://hanjul-1.onrender.com"
+    "http://localhost:3000",
+    "http://localhost:3001",
+    "https://hanjul-1.onrender.com"
 })
 public class ReviewController {
 
