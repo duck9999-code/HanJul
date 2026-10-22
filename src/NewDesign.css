@@ -1,0 +1,1440 @@
+/* 한줄 새로운 디자인 */
+/* 라이트 모드 */
+:root {
+  --bg: #ffffff;
+  --surface: #f7f7f7;
+  --text: #171717;
+  --muted: #777777;
+  --accent: #e53935;
+  --border: #e8e8e8;
+}
+/* 다크 모드 */
+[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1e1e1e;
+  --text: #f5f5f5;
+  --muted: #aaaaaa;
+  --accent: #ff4b47;
+  --border: #333333;
+}
+/* 새로운 한줄 기본 화면 */
+.hanjul-body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.hanjul-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+/* 새로운 한줄 헤더 */
+.hanjul-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 0;
+  margin-bottom: 36px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.logo-wrapper {
+  margin: 0;
+}
+.hanjul-title {
+  color: var(--text);
+  font-family: inherit;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  text-shadow: none;
+}
+.hanjul-subtitle {
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.85rem;
+}
+.auth-status-container {
+  margin-top: 0;
+}
+/* 모바일 헤더 */
+@media (max-width: 768px) {
+  .hanjul-body {
+    padding: 16px;
+  }
+  .hanjul-header {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 0;
+    margin-bottom: 24px;
+  }
+  .hanjul-title {
+    font-size: 1.7rem;
+  }
+  .hanjul-subtitle {
+    order: 3;
+    width: 100%;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+  .auth-status-container {
+    margin-left: auto;
+  }
+}
+/* 새로운 리뷰 작성 카드 */
+.hanjul-card {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: none;
+}
+/* 입력창 */
+.form-label {
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 700;
+}
+.hanjul-input,
+.hanjul-select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-family: inherit;
+}
+.hanjul-input:focus {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+/* 리뷰 등록 버튼 */
+.hanjul-btn {
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-weight: 700;
+}
+.hanjul-btn:hover {
+  background: #c62828;
+}
+/* 화면 이동 링크 */
+.hanjul-nav-btn {
+  color: var(--accent);
+  font-family: inherit;
+}
+/* 헤더 로그인 / 로그아웃 버튼 */
+.login-nav-btn,
+.logout-btn {
+  padding: 10px 18px;
+  background: var(--text);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.login-nav-btn:hover,
+.logout-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+/* 로그인 사용자 정보 */
+.user-badge {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  font-family: inherit;
+}
+/* 영화 매거진 인트로 */
+.magazine-intro {
+  padding: 48px 0 36px;
+  text-align: left;
+}
+.magazine-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.magazine-intro h2 {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.2;
+}
+.magazine-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+}
+/* 모바일에서는 여백과 글자 크기 조절 */
+@media (max-width: 768px) {
+  .magazine-intro {
+    padding: 24px 0 28px;
+  }
+  .magazine-intro h2 {
+    letter-spacing: -1px;
+  }
+}
+/* 영화 검색 결과 */
+.movie-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  margin: 24px 0 40px;
+}
+.movie-result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px;
+  overflow: hidden;
+}
+.movie-result-card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.movie-result-card strong {
+  display: block;
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 15px;
+}
+.movie-result-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 6px 0 12px;
+}
+.movie-result-card button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+.movie-result-card button:hover {
+  opacity: 0.85;
+}
+/* 영화 검색창 */
+.movie-search {
+  display: flex;
+  gap: 12px;
+  margin: 28px 0;
+}
+.movie-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+}
+.movie-search input:focus {
+  border-color: var(--accent);
+}
+.movie-search button {
+  padding: 0 24px;
+  border: none;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+}
+.movie-search button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+@media (max-width: 600px) {
+  .movie-search {
+    gap: 8px;
+  }
+  .movie-search input {
+    padding: 14px 12px;
+  }
+  .movie-search button {
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+}
+/* 영화 매거진 메인 문구 */
+.magazine-intro {
+  padding: 55px 0 30px;
+  text-align: left;
+}
+.magazine-eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+.magazine-intro h2 {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 800;
+  letter-spacing: -2.5px;
+  line-height: 1.2;
+}
+.magazine-intro p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+}
+@media (max-width: 600px) {
+  .magazine-intro {
+    padding: 35px 0 20px;
+  }
+  .magazine-intro h2 {
+    letter-spacing: -1.5px;
+  }
+}
+.magazine-intro {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+/* 영화 검색 카드 크기 조절 */
+.movie-results {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 180px));
+  gap: 16px;
+}
+@media (max-width: 600px) {
+  .movie-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+.review-form-heading {
+  margin-bottom: 32px;
+}
+.review-form-heading span {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+}
+.review-form-heading h3 {
+  margin: 0 0 10px;
+  color: var(--text);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+.review-form-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+/* 리뷰 작성 카드 */
+.hanjul-card:has(.review-form-heading) {
+  padding: 40px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--bg);
+}
+@media (max-width: 600px) {
+  .hanjul-card:has(.review-form-heading) {
+    padding: 24px 18px;
+    border-radius: 14px;
+  }
+}
+/* 리뷰 작성 입력창 */
+.hanjul-card:has(.review-form-heading) .hanjul-input,
+.hanjul-card:has(.review-form-heading) .hanjul-select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+.hanjul-card:has(.review-form-heading) .hanjul-input:focus,
+.hanjul-card:has(.review-form-heading) .hanjul-select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+/* 리뷰 등록 버튼 */
+#review-submit-btn {
+  width: 100%;
+  padding: 18px 24px;
+  margin-top: 16px;
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.2s;
+}
+#review-submit-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+#review-submit-btn:active {
+  transform: translateY(0);
+}
+/* 영화 추천 룰렛 카드 */
+.hanjul-card.text-center {
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  border-radius: 18px;
+  padding: 32px;
+}
+.hanjul-card.text-center h3 {
+  color: var(--text) !important;
+}
+.hanjul-card.text-center p {
+  color: var(--muted) !important;
+}
+.hanjul-card.text-center .hanjul-btn {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+  border-radius: 10px;
+}
+/* 리뷰 피드 카드 - 영화 매거진 스타일 */
+.review-container-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+.review-item {
+  background: var(--bg);
+  color: var(--text);
+}
+.review-movie h3,
+.review-text,
+.review-author {
+  color: var(--text);
+}
+.comment-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--text);
+}
+/* 리뷰 피드 검색창과 정렬 메뉴 */
+.feed-search-input,
+.feed-sort-select {
+  background: var(--surface) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.feed-search-input::placeholder {
+  color: var(--muted);
+}
+.feed-search-input:focus,
+.feed-sort-select:focus {
+  outline: none;
+  border-color: var(--accent) !important;
+}
+/* 리뷰 피드 제목 */
+.list-title {
+  color: var(--text);
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+.list-title span {
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 600;
+}
+/* 리뷰 카드 영화 제목 */
+.review-movie h3 {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+/* 리뷰 카드 한줄평 */
+.review-text {
+  color: var(--text);
+  font-size: 17px;
+  line-height: 1.8;
+  font-weight: 400;
+  letter-spacing: -0.3px;
+  margin: 18px 0 24px;
+  overflow-wrap: anywhere;
+}
+/* 리뷰 작성자 이름 */
+.review-author {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+/* 리뷰 카드 호버 효과 */
+.review-container-box {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+@media (hover: hover) {
+  .review-container-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+  }
+}
+/* 리뷰 카드 테두리 마무리 */
+.review-container-box {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+}
+.review-container-box:hover {
+  border-color: #d0d0d0;
+}
+[data-theme="dark"] .review-container-box:hover {
+  border-color: #555;
+}
+/* 리뷰 카드 간격 */
+.review-container-box {
+  margin-bottom: 28px;
+}
+@media (max-width: 768px) {
+  .review-container-box {
+    margin-bottom: 18px;
+  }
+}
+/* 댓글 영역 디자인 */
+.comment-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 20px 24px;
+  color: var(--text);
+}
+@media (max-width: 768px) {
+  .comment-section {
+    padding: 16px;
+  }
+}
+/* 댓글 입력창 디자인 */
+.comment-section input,
+.comment-section textarea {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.comment-section input::placeholder,
+.comment-section textarea::placeholder {
+  color: var(--muted);
+}
+.comment-section input:focus,
+.comment-section textarea:focus {
+  outline: none;
+  border-color: var(--accent) !important;
+}
+/* 댓글 등록 버튼 */
+.comment-section button {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 11px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.comment-section button:hover {
+  filter: brightness(0.92);
+}
+/* 댓글 버튼 애니메이션 */
+.comment-section button {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+@media (hover: hover) {
+  .comment-section button:hover {
+    transform: translateY(-2px);
+  }
+}
+/* 댓글 영역 글씨 */
+.comment-section p,
+.comment-section span,
+.comment-section strong {
+  color: var(--text);
+  line-height: 1.7;
+}
+.comment-section small {
+  color: var(--muted);
+  font-size: 12px;
+}
+/* 리뷰 카드 내부 구분선 */
+.review-item {
+  border-bottom: 1px solid var(--border);
+}
+/* 리뷰 카드 본문 여백 */
+.review-item {
+  padding: 24px;
+}
+@media (max-width: 768px) {
+  .review-item {
+    padding: 18px;
+  }
+}
+/* 모바일 리뷰 카드 정보 정리 */
+@media (max-width: 768px) {
+  .review-movie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .review-movie h3 {
+    font-size: 20px;
+    margin: 0;
+  }
+  .review-author {
+    font-size: 12px;
+  }
+}
+/* 모바일 리뷰 작성자 가독성 */
+@media (max-width: 768px) {
+  .review-author {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+}
+/* 모바일 한줄평 가독성 */
+@media (max-width: 768px) {
+  .review-text {
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 16px 0 20px;
+  }
+}
+/* 모바일 리뷰 카드 내부 여백 */
+@media (max-width: 768px) {
+  .review-item {
+    padding: 20px 16px;
+  }
+  .review-container-box {
+    border-radius: 16px;
+  }
+}
+/* 모바일 하단 내비게이션 */
+.mobile-bottom-nav {
+  display: none;
+}
+@media (max-width: 768px) {
+  .hanjul-body {
+    padding-bottom: 85px;
+  }
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    justify-content: space-around;
+    align-items: center;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+  }
+  .mobile-bottom-nav button {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 4px;
+    cursor: pointer;
+  }
+}
+/* 모바일 하단 메뉴 선택 표시 */
+@media (max-width: 768px) {
+  .mobile-bottom-nav button.active {
+    color: var(--accent);
+    font-weight: 800;
+  }
+}
+/* 모바일 하단 메뉴 터치 효과 */
+@media (max-width: 768px) {
+  .mobile-bottom-nav button {
+    border-radius: 12px;
+    transition: color 0.2s ease, background 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-bottom-nav button:active {
+    background: var(--surface);
+  }
+}
+/* 모바일 하단 메뉴 그림자 */
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+  }
+}
+/* 다크 모드 전환 버튼 */
+.theme-toggle-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+.theme-toggle-btn:hover {
+  background: var(--border);
+}
+/* 다크 모드 전체 배경 및 글씨 */
+.hanjul-body {
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.hanjul-body[data-theme="dark"] {
+  --bg: #111111;
+  --surface: #1e1e1e;
+  --text: #f5f5f5;
+  --muted: #aaaaaa;
+  --accent: #ff4b47;
+  --border: #333333;
+}
+/* 다크 모드 카드와 입력창 */
+.hanjul-body[data-theme="dark"] .hanjul-card,
+.hanjul-body[data-theme="dark"] .review-container-box,
+.hanjul-body[data-theme="dark"] .review-item {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.hanjul-body[data-theme="dark"] .hanjul-input,
+.hanjul-body[data-theme="dark"] .hanjul-select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+/* 다크 모드 검색창 */
+.hanjul-body[data-theme="dark"] .movie-search input,
+.hanjul-body[data-theme="dark"] .feed-search-input,
+.hanjul-body[data-theme="dark"] .feed-sort-select {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.hanjul-body[data-theme="dark"] input::placeholder {
+  color: var(--muted);
+}
+/* 다크 모드 모바일 하단 메뉴 */
+.hanjul-body[data-theme="dark"] .mobile-bottom-nav {
+  background: var(--bg);
+  border-top-color: var(--border);
+}
+.hanjul-body[data-theme="dark"] .mobile-bottom-nav button {
+  color: var(--text);
+}
+.hanjul-body[data-theme="dark"] .mobile-bottom-nav button.active {
+  color: var(--accent);
+}
+/* 다크 모드 댓글 영역 */
+.hanjul-body[data-theme="dark"] .comment-section {
+  background: #252525;
+  color: var(--text);
+  border-color: var(--border);
+}
+.hanjul-body[data-theme="dark"] .comment-section input,
+.hanjul-body[data-theme="dark"] .comment-section textarea {
+  background: #333333;
+  color: var(--text);
+  border: 1px solid #444444;
+}
+/* 다크 모드 리뷰 글씨 */
+.hanjul-body[data-theme="dark"] .review-movie h3,
+.hanjul-body[data-theme="dark"] .review-text,
+.hanjul-body[data-theme="dark"] .list-title,
+.hanjul-body[data-theme="dark"] .review-form-heading {
+  color: var(--text);
+}
+/* 다크 모드 영화 검색 결과 */
+.hanjul-body[data-theme="dark"] .movie-result-card {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+.hanjul-body[data-theme="dark"] .movie-result-card h3,
+.hanjul-body[data-theme="dark"] .movie-result-card p {
+  color: var(--text);
+}
+/* 다크 모드 홈 소개 문구 */
+.hanjul-body[data-theme="dark"] .magazine-intro h1,
+.hanjul-body[data-theme="dark"] .magazine-intro h2,
+.hanjul-body[data-theme="dark"] .magazine-intro p {
+  color: var(--text);
+}
+/* 다크 모드 헤더 */
+.hanjul-body[data-theme="dark"] .hanjul-header {
+  background: var(--bg);
+  color: var(--text);
+  border-bottom-color: var(--border);
+}
+.hanjul-body[data-theme="dark"] .hanjul-header h1,
+.hanjul-body[data-theme="dark"] .hanjul-header p {
+  color: var(--text);
+}
+/* 다크 모드 로그인 화면 */
+.hanjul-body[data-theme="dark"] .login-header,
+.hanjul-body[data-theme="dark"] .login-header h2,
+.hanjul-body[data-theme="dark"] .login-header p {
+  color: var(--text);
+}
+.hanjul-body[data-theme="dark"] input,
+.hanjul-body[data-theme="dark"] select,
+.hanjul-body[data-theme="dark"] textarea {
+  color: var(--text);
+  border-color: var(--border);
+}
+/* 모바일 하단 메뉴 아이콘 정렬 */
+@media (max-width: 768px) {
+  .mobile-bottom-nav button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .mobile-bottom-nav button svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 1.8;
+  }
+  .mobile-bottom-nav button.active svg {
+    stroke-width: 2.3;
+  }
+}
+/* 관람 장소 선택 카드 */
+.platform-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.platform-card {
+  min-height: 72px;
+  padding: 14px 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.platform-card:hover {
+  border-color: var(--accent);
+}
+.platform-card.selected {
+  border: 2px solid var(--accent);
+  background: var(--bg);
+  color: var(--accent);
+}
+@media (max-width: 480px) {
+  .platform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+/* 관람 장소 로고 정렬 */
+.platform-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.platform-logo {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+/* 관람 장소 카테고리 */
+.platform-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-top: 16px;
+}
+.platform-group-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+/* 관람 장소 로고 크기 통일 */
+.platform-logo {
+  width: 100%;
+  max-width: 90px;
+  height: 40px;
+  object-fit: contain;
+}
+/* 브랜드 카드 전체를 어두운 디자인으로 */
+.platform-card:has(.platform-logo) {
+  background: #202020;
+  color: #ffffff;
+  border: 2px solid transparent;
+  min-height: 105px;
+  gap: 10px;
+}
+/* 로고 자체의 검은 박스 제거 */
+.platform-card .platform-logo {
+  width: 100%;
+  max-width: 140px;
+  height: 52px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  object-fit: contain;
+}
+/* 선택한 카드 강조 */
+.platform-card:has(.platform-logo).selected {
+  background: #202020;
+  color: #ffffff;
+  border-color: var(--accent);
+}
+/* 선택된 관람 장소 강조 */
+.platform-card.selected {
+  position: relative;
+  border: 2px solid var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.25);
+}
+/* 선택 체크 표시 */
+.platform-card.selected::after {
+  content: "";
+  background-color: var(--accent);
+  -webkit-mask: url("../public/fish.svg") center / contain no-repeat;
+  mask: url("../public/fish.svg") center / contain no-repeat;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 23px;
+  height: 23px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+}
+/* 선택 전에는 생선 숨김 */
+.platform-card::after {
+  display: none;
+}
+/* 선택하면 생선 표시 */
+.platform-card.selected::after {
+  display: block;
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 20px;
+  background: #ffffff;
+  border-radius: 0;
+  -webkit-mask: url("../public/fish.svg") center / contain no-repeat;
+  mask: url("../public/fish.svg") center / contain no-repeat;
+}
+/* 선택된 카드는 검은 배경 + 빨간 테두리 */
+.platform-card.selected {
+  background: #202020 !important;
+  color: #ffffff !important;
+  border: 2px solid var(--accent) !important;
+  box-shadow: none;
+}
+/* 기타 카드도 검은색으로 통일 */
+.platform-card:not(:has(.platform-logo)) {
+  background: #202020;
+  color: #ffffff;
+  border: 2px solid transparent;
+  min-height: 105px;
+}
+/* 기타 카드 선택 시 */
+.platform-card:not(:has(.platform-logo)).selected {
+  border-color: var(--accent);
+}
+.platform-card:has(img[src*="other-ott"]) {
+  overflow: hidden;
+}
+.platform-card img[src*="other-ott"] {
+  width: 100%;
+  max-width: none;
+  height: 70px;
+  object-fit: cover;
+  object-position: center;
+}
+.platform-card img[src*="other-ott"] {
+  width: 85px;
+  max-width: 85px;
+  height: 55px;
+  object-fit: contain;
+  object-position: center;
+}
+.ott-home-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ott-play {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1;
+}
+.platform-card.selected::after {
+  width: 34px;
+  height: 24px;
+  top: 7px;
+  right: 7px;
+}
+/* 팝콘 평점 선택 */
+.ticket-rating {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.ticket-button {
+  background: none;
+  border: none;
+  padding: 4px;
+  font-size: 34px;
+  cursor: pointer;
+  opacity: 0.3;
+  filter: grayscale(1);
+  transition: transform 0.2s, opacity 0.2s, filter 0.2s;
+}
+.ticket-button.active {
+  opacity: 1;
+  filter: grayscale(0);
+}
+.ticket-button:hover {
+  transform: scale(1.2);
+}
+.rating-description {
+  margin: 14px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+@media (max-width: 480px) {
+  .ticket-rating {
+    gap: 6px;
+  }
+  .ticket-button {
+    font-size: 28px;
+  }
+}
+/* 영화 티켓 평점 */
+.ticket-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  opacity: 0.35;
+  filter: none;
+}
+.ticket-button.active {
+  color: var(--accent);
+  opacity: 1;
+  filter: none;
+}
+.ticket-button:hover {
+  color: var(--accent);
+  opacity: 0.8;
+  transform: scale(1.15);
+}
+.ticket-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+/* 티켓 평점 키보드 선택 표시 */
+.ticket-button {
+  position: relative;
+}
+.ticket-button > button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+  z-index: 2;
+}
+/* 티켓 평점 선택 효과 */
+.ticket-button {
+  transition: transform 0.2s ease;
+}
+.ticket-button:hover {
+  transform: translateY(-3px);
+}
+/* 모바일 티켓 평점 */
+@media (max-width: 480px) {
+  .ticket-rating {
+    gap: 8px;
+    justify-content: center;
+  }
+}
+/* 상단 헤더 중앙 정렬 */
+.hanjul-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hanjul-header .logo-wrapper,
+.hanjul-header .hanjul-mascot,
+.hanjul-header .hanjul-subtitle {
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (min-width: 769px) {
+  .hanjul-header .auth-status-container {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+/* 가로형 헤더 */
+.hanjul-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+}
+.hanjul-header .hanjul-mascot,
+.hanjul-header .logo-wrapper,
+.hanjul-header .hanjul-subtitle {
+  margin: 0;
+}
+.hanjul-header .auth-status-container {
+  position: static;
+  transform: none;
+  margin-left: auto;
+}
+/* 모바일에서도 가로 배치 유지 */
+@media (max-width: 768px) {
+  .hanjul-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .hanjul-header .hanjul-subtitle {
+    display: none;
+  }
+}
+/* 한줄 가로형 헤더 */
+.hanjul-header {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  text-align: left;
+}
+.hanjul-header .hanjul-mascot {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 26px;
+}
+.hanjul-header .logo-wrapper {
+  flex-shrink: 0;
+  margin: 0;
+}
+.hanjul-header .hanjul-title {
+  margin: 0;
+  line-height: 1.1;
+}
+.hanjul-header .hanjul-subtitle {
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.hanjul-header .auth-status-container {
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+  margin: 0 0 0 auto;
+}
+/* 모바일 */
+@media (max-width: 768px) {
+  .hanjul-header {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 14px 12px;
+  }
+  .hanjul-header .hanjul-mascot {
+    font-size: 22px;
+  }
+  .hanjul-header .hanjul-subtitle {
+    display: none;
+  }
+  .hanjul-header .hanjul-title {
+    font-size: 26px;
+  }
+}
+.hanjul-header .hanjul-subtitle {
+  transform: translate(-20px, 5px);
+}
+.hanjul-header .hanjul-subtitle {
+  margin: 0 0 0 20px;
+  transform: translateY(5px);
+}
+/* 헤더 메뉴 */
+.hanjul-header .header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.hanjul-header .header-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.hanjul-header .header-nav button:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+/* 로그인 영역은 오른쪽, 메뉴와 간격 유지 */
+.hanjul-header .auth-status-container {
+  margin-left: 16px;
+}
+/* 모바일은 기존 하단 메뉴를 사용 */
+@media (max-width: 768px) {
+  .hanjul-header .header-nav {
+    display: none;
+  }
+}
+#roulette-section {
+  scroll-margin-top: 100px;
+}
+#roulette-section .hanjul-btn {
+  background: var(--accent) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--accent) !important;
+}
+#roulette-section .hanjul-btn:hover {
+  background: #d32f2f !important;
+  border-color: #d32f2f !important;
+}
+/* 한줄 팝업 확인 버튼 */
+.custom-modal-box .modal-btn-confirm {
+  background: var(--accent) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: none;
+}
+.custom-modal-box .modal-btn-confirm:hover {
+  background: #d32f2f !important;
+  background-image: none !important;
+  border-color: #d32f2f !important;
+}
+/* 한줄 다크 모드 팝업 */
+.custom-modal-box {
+  background: #1e1e1e !important;
+  color: #f5f5f5 !important;
+  border: 1px solid #333333 !important;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.custom-modal-box .modal-body-text {
+  color: #f5f5f5 !important;
+}
+/* 팝업 뒤쪽 어두운 배경 */
+.custom-modal-overlay {
+  background: rgba(0, 0, 0, 0.75) !important;
+  backdrop-filter: blur(4px);
+}
+/* 룰렛 작동 중 아이콘 회전 */
+@keyframes roulette-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.roulette-spinning svg {
+  animation: roulette-spin 0.6s linear infinite;
+}
+.roulette-spinning {
+  opacity: 0.8;
+  cursor: wait !important;
+}
+/* 룰렛 영화 제목 전광판 */
+.roulette-title-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 20px auto;
+  padding: 24px 16px;
+  background: #151515;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  text-align: center;
+}
+.roulette-title-display span {
+  font-size: 12px;
+  color: #aaaaaa;
+  letter-spacing: 2px;
+}
+.roulette-title-display strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  min-height: 30px;
+  overflow-wrap: anywhere;
+}
+
+/* HANJUL 2026: platform contrast and film-slot experience */
+.platform-card, .platform-card:has(.platform-logo), .platform-card:not(:has(.platform-logo)) {
+  background: #303238 !important; color: #f1f1f3 !important;
+  border: 2px solid #50535b !important; border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  transition: background .2s, border-color .2s, transform .2s, box-shadow .2s;
+}
+.platform-card:hover, .platform-card:has(.platform-logo):hover {
+  background: #3a3d44 !important; border-color: #b76b73 !important; transform: translateY(-2px);
+}
+.platform-card.selected, .platform-card:has(.platform-logo).selected, .platform-card:not(:has(.platform-logo)).selected {
+  background: #47252d !important; color: #fff !important; border: 2px solid #f16a79 !important;
+  box-shadow: 0 0 0 2px rgba(241,106,121,.18), inset 0 0 25px rgba(241,106,121,.09) !important;
+}
+.platform-card.selected::after { content: '✓' !important; display: grid !important; place-items: center;
+  width: 23px !important; height: 23px !important; top: 7px !important; right: 7px !important;
+  border-radius: 50% !important; background: #f16a79 !important; color: #fff !important;
+  -webkit-mask: none !important; mask: none !important; font-size: 14px !important; font-weight: 800 !important;
+}
+.platform-card:focus-visible { outline: 3px solid #ff9ba4; outline-offset: 3px; }
+.film-reel { margin: 20px auto; max-width: 510px; padding: 10px 14px; border-radius: 13px;
+  background: #202125; border: 1px solid #45464d; box-shadow: 0 14px 34px rgba(0,0,0,.25); overflow: hidden; }
+.film-perforations { height: 12px; background: repeating-linear-gradient(90deg,#0d0e10 0 17px,transparent 17px 31px);
+  border-radius: 3px; }
+.film-window { position: relative; overflow: hidden; min-height: 115px; display: flex; flex-direction: column;
+  justify-content: center; align-items: center; gap: 12px; background: #111215; margin: 8px 0; padding: 18px;
+  border: 1px solid #373940; border-radius: 6px; }
+.film-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .18em; color: #f16a79; }
+.film-movie-title { color: #fff; font-size: clamp(19px,3vw,29px); line-height: 1.3; text-align: center; }
+.film-reel.is-spinning .film-movie-title { animation: film-slide .16s ease-in-out infinite alternate; }
+.film-reel.is-spinning .film-perforations { animation: film-run .3s linear infinite; }
+@keyframes film-slide { from { transform: translateY(-9px); opacity: .4; filter: blur(2px); } to { transform: translateY(9px); opacity: 1; filter: blur(0); } }
+@keyframes film-run { to { background-position-x: 31px; } }
+.film-result { max-width: 510px; margin: 0 auto 18px; padding: 15px; border: 1px solid #444; border-radius: 10px; color: #ddd; }
+.film-result p { font-size: 16px; color: #fff; }
+.hanjul-text-action { display: inline-flex; align-items: center; gap: 5px; margin: 8px 8px 8px 0; padding: 6px 9px; background: transparent; border: 1px solid #5b5c62; border-radius: 7px; color: #eee; cursor: pointer; }
+.hanjul-text-action:hover { border-color: #f16a79; }
+.hanjul-watchlist-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 16px; margin-top: 22px; }
+.hanjul-watchlist-item { display: flex; flex-direction: column; gap: 10px; padding: 15px; background: #28292e; border-radius: 12px; }
+.hanjul-watchlist-item img { width: 100%; max-height: 200px; object-fit: contain; }
+.hanjul-watchlist-item button { cursor: pointer; padding: 8px; border: 1px solid #777; border-radius: 6px; background: #333; color: white; }
+.hanjul-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 20px; }
+.hanjul-stats > div { background: #292a30; padding: 20px 10px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.hanjul-stats strong { color: #f16a79; font-size: 22px; text-align: center; overflow-wrap: anywhere; }
+.hanjul-stats span { color: #c7c7cb; font-size: 12px; }
+.hanjul-movie-detail { max-height: 80vh; overflow-y: auto; position: relative; }
+.hanjul-detail-close { position: absolute; right: 14px; top: 14px; background: transparent; border: 0; color: white; cursor: pointer; }
+.hanjul-detail-poster { max-width: 120px; border-radius: 8px; }
+@media(max-width:520px) { .hanjul-stats { grid-template-columns: 1fr; } }
+@media(prefers-reduced-motion:reduce) { .film-reel.is-spinning .film-movie-title, .film-reel.is-spinning .film-perforations { animation: none; } }
+
+/* 2026 한줄 마무리: 검색 선택/워치리스트 및 제출 중 상태 */
+.movie-result-card .movie-select-btn { background: #ff4549; border: 1px solid #ff4549; color: #fff; }
+.movie-result-card .watchlist-btn { margin-top: 8px; background: #28292c; border: 1px solid #55565b; color: #f5f5f5; }
+.movie-result-card .watchlist-btn:hover { background: #34363a; border-color: #ff666b; }
+#review-submit-btn:disabled { opacity: .55; cursor: wait; transform: none; }
+.hanjul-rotating-quote { margin-top: 16px !important; color: var(--accent) !important; font-size: 14px !important; min-height: 22px; }
+
+
+/* 한줄 · 헤더 분리 / 시네마 문구 / 고양이 등급 / 반응 버튼 */
+.hanjul-header { display:flex !important; flex-direction:row !important; align-items:center !important; gap:12px !important; flex-wrap:wrap !important; padding:16px 12px !important; margin-bottom:12px !important; }
+.hanjul-header .hanjul-subtitle { display:none !important; }
+.hanjul-header .header-nav { display:none !important; }
+.hanjul-header .hanjul-mascot { display:flex; color:#f16a79; }
+.hanjul-header .auth-status-container { margin-left:auto !important; min-width:0; }
+.hanjul-header .user-badge { display:inline-flex; align-items:center; gap:6px; padding:8px 10px; border-radius:12px; text-decoration:none !important; }
+.hanjul-rank-cat { color:#f16a79; flex-shrink:0; }
+.hanjul-rank-name { font-size:12px; color:#f6a5ae; font-weight:750; }
+.hanjul-rank-badge { display:inline-flex; align-items:center; gap:7px; color:#f6a5ae; font-weight:700; }
+.hanjul-menu { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 16px; padding:8px; background:#1b1c20; border:1px solid #383940; border-radius:16px; }
+.hanjul-menu button { display:inline-flex; align-items:center; justify-content:center; gap:8px; flex:1 1 auto; min-height:43px; padding:10px 14px; border:1px solid transparent; border-radius:11px; background:transparent; color:#dedee2; font-family:inherit; font-weight:600; font-size:13px; cursor:pointer; white-space:nowrap; }
+.hanjul-menu button:hover { background:#303137; color:#fff; }
+.hanjul-menu button.active { background:#ff4b47; color:white; }
+.hanjul-quote-panel { padding:23px 26px 17px; margin-bottom:24px; border:1px solid #36373c; border-radius:17px; background:linear-gradient(135deg,#242126,#18191c); text-align:center; }
+.hanjul-quote-label { font-size:10px; letter-spacing:2.5px; font-weight:750; color:#f16a79; }
+.hanjul-quote-text { margin:15px auto; min-height:36px; font-size:clamp(16px,2.4vw,22px); font-weight:700; line-height:1.6; color:#f7f5f5; animation:hanjul-quote-in .55s ease both; }
+.hanjul-quote-controls { display:flex; justify-content:center; align-items:center; gap:16px; font-size:11px; color:#a5a5ad; }
+.hanjul-quote-controls button { background:none; border:0; color:#f2b0b6; cursor:pointer; font:inherit; }
+@keyframes hanjul-quote-in { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+.reaction-container { display:flex; flex-wrap:wrap; gap:9px; }
+.reaction-container .react-btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 13px; border-radius:10px; border:1px solid #4b4c52; background:#292a2f; color:#ececef; font-size:13px; font-weight:650; cursor:pointer; }
+.reaction-container .react-btn:hover { background:#393039; border-color:#e97885; }
+.reaction-container .react-btn.like-btn svg { color:#f16a79; }
+.reaction-container .react-btn.dislike-btn svg { color:#a5a5b0; }
+@media(max-width:768px) { .hanjul-menu { gap:5px; } .hanjul-menu button { flex:1 1 29%; font-size:12px; padding:10px 7px; } .hanjul-quote-panel { padding:20px 14px 14px; } .hanjul-header .user-badge { max-width:200px; flex-wrap:wrap; } }
+@media(prefers-reduced-motion:reduce) { .hanjul-quote-text { animation:none; } }

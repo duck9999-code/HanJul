@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 48">
+  <!-- 통통한 머리 -->
+  <path d="M8 24 C15 11 25 7 37 11
+           Q43 16 43 24
+           Q43 32 37 37
+           C25 41 15 37 8 24Z" fill="black"></path>
+
+  <!-- 가운데 뼈 -->
+  <path d="M40 24 H77" stroke="black" stroke-width="5" stroke-linecap="round"></path>
+
+  <!-- 둥근 갈비뼈 -->
+  <path d="M48 13 Q54 24 48 35
+           M59 14 Q65 24 59 34
+           M70 16 Q75 24 70 32" fill="none" stroke="black" stroke-width="5" stroke-linecap="round"></path>
+
+  <!-- 통통한 꼬리 -->
+  <path d="M76 24 Q86 7 95 11
+           Q99 17 91 24
+           Q99 31 95 37
+           Q86 41 76 24Z" fill="black"></path>
+
+  <!-- 눈 -->
+  <circle cx="23" cy="21" r="3" fill="white"></circle>
+</svg>
