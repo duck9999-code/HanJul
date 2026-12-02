@@ -48,4 +48,20 @@ public class EmailVerificationController {
 
         return ResponseEntity.ok("이메일 인증 성공!");
     }
+
+    @PostMapping("/recovery/send")
+    public ResponseEntity<?> sendRecovery(
+            @RequestBody Map<String, String> request
+    ) {
+        String email = request.get("email");
+
+        if (email == null || email.isBlank()) {
+            return ResponseEntity.badRequest()
+                    .body("이메일을 입력해 주세요.");
+        }
+
+        service.sendRecoveryCode(email.trim());
+
+        return ResponseEntity.ok("인증번호를 발송했어요!");
+    }
 }

@@ -1,8 +1,21 @@
+
+
+
+
+
+
+
+
+
 import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios';
 import { House, Clapperboard, UserRound, Shuffle, Ticket, MonitorPlay, Bookmark, Share2, BarChart3, X, Cat, ThumbsUp, ThumbsDown, Search, KeyRound, LockKeyhole, Clock3, ShieldAlert, Eye, EyeOff, LogOut, Trophy, Globe2, PencilLine } from 'lucide-react';
 import './App.css';
 import './NewDesign.css';
+const API_BASE_URL =
+  process.env.NODE_ENV === 'production'
+    ? 'https://hanjul-7kss.onrender.com'
+    : 'http://localhost:8080';
 
 // 이전 프로젝트에서 저장한 브라우저 데이터를 새 한줄 키로 옮깁니다.
 // 기존 계정과 화면 상태가 갑자기 사라지는 것을 방지합니다.
@@ -18,12 +31,12 @@ const readRenamedStorage = (newKey, oldKey) => {
   return null;
 };
 const AUTH_API = axios.create({
-  baseURL: 'https://hanjul-7kss.onrender.com/api/auth',
+  baseURL: `${API_BASE_URL}/api/auth`,
   withCredentials: true
 });
 
 const EMAIL_API = axios.create({
-  baseURL: 'https://hanjul-7kss.onrender.com/api/email'
+  baseURL: `${API_BASE_URL}/api/email`
 });
 
 const HANJUL_QUOTES = ["영화는 끝나도, 이야기는 남는다.", "좋은 영화는 마음속에서 다시 상영된다.", "한 장면이 하루를 바꾸기도 한다.", "당신의 한줄이 누군가의 다음 영화가 된다.", "스크린이 꺼져도 감정은 남는다.", "영화의 마지막 장면은 관객의 마음에 있다.", "모든 영화에는 기억할 한순간이 있다.", "오늘의 영화가 내일의 추억이 된다.", "영화는 낯선 삶을 잠시 살아보는 일.", "기억에 남는 건 때로 단 한마디.", "이야기는 엔딩 크레딧 뒤에도 계속된다.", "좋은 대사는 오래도록 곁에 남는다.", "우리는 영화 속에서 또 다른 나를 만난다.", "한 편의 영화, 수많은 해석.", "영화관 밖에서도 이야기는 계속된다.", "작은 감상이 커다란 대화의 시작이 된다.", "어떤 장면은 말보다 오래 남는다.", "당신의 취향은 당신만의 이야기다.", "같은 영화를 보고도 다른 마음을 갖는다.", "오늘의 감상을 한줄에 담아보자."];
@@ -81,6 +94,8 @@ function App() {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [verificationCode, setVerificationCode] = useState('');
+  const [verifiedEmailKey, setVerifiedEmailKey] = useState('');
+  useEffect(() => { setVerifiedEmailKey(''); }, [email, verificationCode, authMode]);
   const [password, setPassword] = useState('');
   const [nickname, setNickname] = useState('');
   const [passwordCheck, setPasswordCheck] = useState('');
@@ -92,6 +107,9 @@ function App() {
   const [newPassword, setNewPassword] = useState('');
   const [newPasswordCheck, setNewPasswordCheck] = useState('');
 
+  const [showAccountPassword, setShowAccountPassword] = useState(false);
+  const [showAccountPasswordCheck, setShowAccountPasswordCheck] = useState(false);
+  useEffect(() => { setShowAccountPassword(false); setShowAccountPasswordCheck(false); }, [view]);
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showSignupPassword, setShowSignupPassword] = useState(false);
   const [showSignupPasswordCheck, setShowSignupPasswordCheck] = useState(false);
@@ -170,7 +188,7 @@ function App() {
 
     try {
       const res = await axios.get(
-        'https://hanjul-7kss.onrender.com/api/movies/search',
+        `${API_BASE_URL}/api/movies/search`,
         { params: { query: movieQuery.trim() } }
       );
 
@@ -185,7 +203,7 @@ function App() {
 
   const fetchReviews = async () => {
     try {
-      const res = await axios.get('https://hanjul-7kss.onrender.com/api/reviews');
+      const res = await axios.get(`${API_BASE_URL}/api/reviews`);
       setReviews(res.data);
     } catch (err) { console.error("데이터 로드 실패:", err); }
   };
@@ -234,7 +252,7 @@ function App() {
 
   const handleReviewChange = (e) => {
     if (e.target.value.length > 500) {
-      openModal('한줄평은 최대 500자까지만 작성할 수 있습니다! 🎬', 'alert');
+      openModal('한줄평은 최대 500자까지만 작성할 수 있습니다!', 'alert');
       return;
     }
     setReview(e.target.value);
@@ -244,7 +262,7 @@ function App() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!title || !review) return openModal('영화 제목과 한줄평을 모두 입력해주세요!', 'alert');
-    if (rating === '') return openModal('🎟️ 티켓 평점을 선택해주세요!', 'alert');
+    if (rating === '') return openModal('티켓 평점을 선택해주세요!', 'alert');
     if (!isLoggedIn) return openModal('한줄평을 등록하려면 로그인이 필요합니다.', 'alert', () => { setView('auth'); setAuthMode('login'); });
 
     if (submittingRef.current) return;
@@ -253,7 +271,7 @@ function App() {
     try {
       const finalAuthor = isAnonymous ? '익명 사용자' : `${currentUser.nickname}(${maskId(currentUser.id)})`;
 
-      await axios.post('https://hanjul-7kss.onrender.com/api/reviews', {
+      await axios.post(`${API_BASE_URL}/api/reviews`, {
         title, review, rating: Number(rating), author: finalAuthor, platform,
         likesCount: 0, dislikesCount: 0,
         likeCount: 0, dislikeCount: 0
@@ -276,7 +294,7 @@ function App() {
     const reactionKey = `hanjul_react_${currentUser.id}_${reviewId}`;
     const oldReactionKey = `pan${'da'}_react_${currentUser.id}_${reviewId}`;
     if (localStorage.getItem(reactionKey) || localStorage.getItem(oldReactionKey)) {
-      return openModal('이 한줄평에는 이미 평가를 남기셨습니다! 🎬', 'alert');
+      return openModal('이 한줄평에는 이미 평가를 남기셨습니다!', 'alert');
     }
 
     try {
@@ -291,7 +309,7 @@ function App() {
         if (updatedData.dislikeCount !== undefined) updatedData.dislikeCount += 1;
       }
 
-      await axios.post('https://hanjul-7kss.onrender.com/api/reviews', updatedData);
+      await axios.post(`${API_BASE_URL}/api/reviews`, updatedData);
       localStorage.setItem(reactionKey, type);
       fetchReviews();
       showToast(type === 'like' ? ' 좋아요를 눌렀습니다!' : ' 싫어요를 반영했습니다.');
@@ -301,15 +319,32 @@ function App() {
   };
 
   // 댓글 등록
-  const handleAddComment = async (reviewId) => {
-    const commentText = commentInputs[reviewId];
-    if (!commentText || !commentText.trim()) return openModal('댓글 내용을 입력해주세요.', 'alert');
-    if (!isLoggedIn) return openModal('댓글을 달려면 로그인이 필요합니다.', 'alert');
+  const handleAddComment = async (reviewId, parentId = null) => {
+    const inputKey = parentId ? `reply-${parentId}` : reviewId;
+    const commentText = commentInputs[inputKey];
 
-    const commentAuthor = `${currentUser.nickname}(${maskId(currentUser.id)})`;
+    if (!commentText || !commentText.trim())
+      return openModal('댓글 내용을 입력해주세요.', 'alert');
+
+    if (!isLoggedIn)
+      return openModal('댓글을 달려면 로그인이 필요합니다.', 'alert');
+
+    const commentAuthor =
+      `${currentUser.nickname}(${maskId(currentUser.id)})`;
+
     try {
-      await axios.post(`https://hanjul-7kss.onrender.com/api/reviews/${reviewId}/comments`, { author: commentAuthor, text: commentText });
-      setCommentInputs({ ...commentInputs, [reviewId]: '' }); fetchReviews(); showToast('댓글이 등록되었습니다.');
+      await axios.post(
+        `${API_BASE_URL}/api/reviews/${reviewId}/comments`,
+        {
+          author: commentAuthor,
+          text: commentText,
+          parentId: parentId
+        }
+      );
+
+      setCommentInputs(prev => ({ ...prev, [inputKey]: '' }));
+      fetchReviews();
+      showToast(parentId ? '답글이 등록되었습니다.' : '댓글이 등록되었습니다.');
     } catch (err) {
       showToast('댓글 저장에 실패했습니다. 다시 시도해 주세요.');
     }
@@ -335,7 +370,7 @@ function App() {
       setCurrentUser(user);
       setNewNickname(user.nickname);
 
-      showToast(`${user.nickname}님 환영합니다! 🎬`);
+      showToast(`${user.nickname}님 환영합니다!`);
       setView('form');
       setUsername('');
       setPassword('');
@@ -373,11 +408,12 @@ function App() {
     }
 
     try {
+      setVerifiedEmailKey('');
       await EMAIL_API.post('/send', {
         email: email.trim()
       });
 
-      openModal('인증번호를 이메일로 발송했어요! 📧', 'alert');
+      openModal('인증번호를 이메일로 발송했어요!', 'alert');
     } catch (err) {
       console.error('인증번호 발송 실패:', err);
       openModal('인증번호 발송에 실패했어요.', 'alert');
@@ -396,7 +432,8 @@ function App() {
         code: verificationCode.trim()
       });
 
-      openModal('이메일 인증에 성공했어요! 🎉', 'alert');
+      setVerifiedEmailKey(`${email.trim()}|${verificationCode.trim()}`);
+      openModal('이메일 인증에 성공했어요!', 'alert');
     } catch (err) {
       console.error('이메일 인증 실패:', err);
       openModal('인증번호가 틀렸거나 유효시간이 지났어요.', 'alert');
@@ -420,6 +457,7 @@ function App() {
         email
       });
 
+      setVerifiedEmailKey('');
       openModal('회원가입이 완료되었습니다! 로그인해 주세요.', 'alert', () => {
         setAuthMode('login');
         setPassword('');
@@ -428,7 +466,7 @@ function App() {
         setEmail('');
         setVerificationCode('');
         setShowSignupPassword(false);
-        setShowSignupPasswordCheck(false); 
+        setShowSignupPasswordCheck(false);
       });
 
     } catch (err) {
@@ -450,18 +488,81 @@ function App() {
     }
   };
 
-  // 아이디 찾기 로직
-  // 아이디 찾기 로직
-  const handleFindId = (e) => {
-    e.preventDefault();
-    setFindResult('🔐 아이디 찾기 기능을 준비 중입니다.');
+  // 계정 복구용 이메일 인증번호 발송
+  const handleSendRecoveryCode = async () => {
+    if (!email.trim()) {
+      return openModal('이메일을 입력해 주세요.', 'alert');
+    }
+
+    try {
+      await EMAIL_API.post('/recovery/send', {
+        email: email.trim()
+      });
+
+      setVerificationCode('');
+      setFindResult('');
+      openModal('인증번호를 이메일로 발송했어요!', 'alert');
+    } catch (err) {
+      openModal('인증번호 발송에 실패했습니다.', 'alert');
+    }
   };
 
-  // 비밀번호 찾기 로직
-  // 비밀번호 찾기 로직
-  const handleFindPw = (e) => {
+  // 아이디 찾기
+  const handleFindId = async (e) => {
     e.preventDefault();
-    setFindResult('🔐 비밀번호 재설정 기능을 준비 중입니다.');
+    setFindResult('');
+
+    try {
+      const res = await AUTH_API.post('/recovery/find-id', {
+        email: email.trim(),
+        code: verificationCode.trim()
+      });
+
+      setFindResult(`가입하신 아이디는 ${res.data.username} 입니다.`);
+      setVerificationCode('');
+    } catch (err) {
+      openModal(
+        '이메일과 인증번호를 다시 확인해 주세요.',
+        'alert'
+      );
+    }
+  };
+
+  // 비밀번호 재설정
+  const handleFindPw = async (e) => {
+    e.preventDefault();
+    setFindResult('');
+
+    if (newPassword.length < 8) {
+      return openModal('비밀번호는 8자 이상 입력해 주세요.', 'alert');
+    }
+
+    if (newPassword !== newPasswordCheck) {
+      return openModal('비밀번호가 일치하지 않습니다.', 'alert');
+    }
+
+    try {
+      await AUTH_API.post('/recovery/reset-password', {
+        email: email.trim(),
+        code: verificationCode.trim(),
+        newPassword: newPassword
+      });
+
+      setNewPassword('');
+      setNewPasswordCheck('');
+      setVerificationCode('');
+      setPassword('');
+      setEmail('');
+      setFindResult('');
+      setAuthMode('login');
+
+      openModal('비밀번호가 변경되었습니다. 다시 로그인해 주세요!', 'alert');
+    } catch (err) {
+      openModal(
+        '비밀번호 변경에 실패했습니다. 입력 정보를 확인해 주세요.',
+        'alert'
+      );
+    }
   };
 
   // 마이페이지 - 닉네임 변경 처리 로직 (30일 제한)
@@ -525,12 +626,12 @@ function App() {
 
   const handleDeleteTrigger = (id) => {
     openModal('이 리뷰를 정말 삭제하시겠습니까?', 'confirm', async () => {
-      try { await axios.delete(`https://hanjul-7kss.onrender.com/api/reviews/${id}`); fetchReviews(); showToast('🗑️ 리뷰가 삭제되었습니다.'); }
+      try { await axios.delete(`${API_BASE_URL}/api/reviews/${id}`); fetchReviews(); showToast('리뷰가 삭제되었습니다.'); }
       catch (err) { openModal('리뷰 삭제에 실패했습니다.', 'alert'); }
     });
   };
 
-  const renderRating = (num) => `🎟️ ${num ?? '-'} / 5`;
+  const renderRating = (num) => <><Ticket size={17} strokeWidth={1.8} aria-hidden="true" /> {num ?? '-'} / 5</>;
 
   const getProcessedReviews = () => {
     let result = [...reviews];
@@ -572,79 +673,110 @@ function App() {
   const topReviews = getTopHanjulReviews();
 
   return (
-    <div className="hanjul-body" data-theme={theme}>
+    <div className={`hanjul-body${view === 'auth' ? ' hanjul-auth-view' : ''}`} data-theme={theme}>
       <div className="hanjul-container">
 
-        {/* 상단 헤더 */}
-        <header className="hanjul-header">
-          <div className="hanjul-mascot" aria-hidden="true">
-            <Cat size={32} strokeWidth={1.7} />
-          </div>
-          <div className="logo-wrapper" onClick={() => setView('form')} style={{ cursor: 'pointer' }}>
-            <h1 className="hanjul-title">한줄</h1>
-          </div>
-          <p className="hanjul-subtitle">영화는 끝나도, 이야기는 남는다.</p>
-
-          {isLoggedIn && currentUser ? (
-            <div className="auth-status-container">
-              <span className="user-badge" onClick={() => setView('mypage')} style={{ cursor: 'pointer', textDecoration: 'underline' }}>
-                {/*  1번 변경: 마이페이지 링크 옆에 실시간 등급 배지 노출 */}
-                <Cat size={17} className="hanjul-rank-cat" /> <span className="hanjul-rank-name">{getHanjulBadge()}</span> <span>{currentUser.nickname}님</span>
-              </span>
-              <button onClick={handleLogout} className="logout-btn">로그아웃 </button>
-            </div>
-          ) : (
-            <div className="auth-status-container">
-              <button onClick={() => { setView('auth'); setAuthMode('login'); setFindResult(''); }} className="login-nav-btn">로그인 하러가기</button>
-            </div>
-          )}
-        </header>
-
-        {/* 헤더 아래 별도 메뉴 */}
-        <nav className="hanjul-menu" aria-label="주요 메뉴">
-          <button type="button" className={view === 'form' ? 'active' : ''} onClick={() => setView('form')}><House size={17} /><span>홈</span></button>
-          <button
-            type="button"
-            className={view === 'list' ? 'active' : ''}
-            onClick={() => setView('list')}
-          >
-            <Clapperboard size={17} />
-            <span>한줄평 모아보기</span>
+        {view === 'auth' ? (
+          <button type="button" className="auth-brand" onClick={() => setView('form')} aria-label="한줄 홈으로 이동">
+            <Cat size={34} strokeWidth={1.7} /> <span>한줄</span>
           </button>
+        ) : (
+          <>
+            {/* 상단 헤더 */}
+            <header className="hanjul-header">
+              <div className="hanjul-mascot">
+                <img
+                  src="/hanjul-logo.png"
+                  alt="한줄 공식 로고"
+                  style={{
+                    width: '48px',
+                    height: '48px',
+                    objectFit: 'contain'
+                  }}
+                />
+              </div>
+              <div className="logo-wrapper" onClick={() => setView('form')} style={{ cursor: 'pointer' }}>
+                <h1 className="hanjul-title">한줄</h1>
+              </div>
+              <p className="hanjul-subtitle">영화는 끝나도, 이야기는 남는다.</p>
 
-          <button
-            type="button"
+              {isLoggedIn && currentUser ? (
+                <div className="auth-status-container">
+                  <span className="user-badge" onClick={() => setView('mypage')} style={{ cursor: 'pointer', textDecoration: 'none' }}>
+                    {/*  1번 변경: 마이페이지 링크 옆에 실시간 등급 배지 노출 */}
+                    <img
+                      src="/hanjul-mascot.png"
+                      alt=""
+                      className="hanjul-rank-cat"
+                      style={{
+                        width: '34px',
+                        height: '34px',
+                        objectFit: 'contain',
+                        flexShrink: 0
+                      }}
+                    />
+                    <span style={{
+                      fontSize: '14px',
+                      fontWeight: 600,
+                      fontFamily: 'inherit',
+                      color: 'var(--text)',
+                      whiteSpace: 'nowrap'
+                    }}>
+                      마이페이지
+                    </span>
 
-            onClick={() => {
-              setView('form');
+                    <span style={{ fontSize: '18px', color: '#999' }}>
+                      ›
+                    </span>
+                  </span>
+                  <button onClick={handleLogout} className="logout-btn">로그아웃 </button>
+                </div>
+              ) : (
+                <div className="auth-status-container">
+                  <button onClick={() => { setView('auth'); setAuthMode('login'); setFindResult(''); }} className="login-nav-btn">로그인 하러가기</button>
+                </div>
+              )}
+            </header>
 
-              requestAnimationFrame(() => {
-                requestAnimationFrame(() => {
-                  document.getElementById('roulette-section')?.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                  });
-                });
-              });
-            }}
-          >
-            <Shuffle size={17} />
-            <span>랜덤 영화</span>
-          </button>
-          <button type="button" className={view === 'watchlist' ? 'active' : ''} onClick={() => setView('watchlist')}><Bookmark size={17} /><span>보고 싶어요</span></button>
-          <button type="button" className={view === 'stats' ? 'active' : ''} onClick={() => setView('stats')}><BarChart3 size={17} /><span>나의 기록</span></button>
-        </nav>
+            {/* 헤더 아래 별도 메뉴 */}
+            <nav className="hanjul-menu" aria-label="주요 메뉴">
+              <button type="button" className={view === 'form' ? 'active' : ''} onClick={() => setView('form')}><House size={17} /><span>홈</span></button>
+              <button
+                type="button"
+                className={view === 'list' ? 'active' : ''}
+                onClick={() => setView('list')}
+              >
+                <Clapperboard size={17} />
+                <span>한줄평 모아보기</span>
+              </button>
 
-        <section className="hanjul-quote-panel" aria-label="한줄 시네마 문구">
-          <span className="hanjul-quote-label">HANJUL · CINEMA NOTES</span>
-          <p key={quoteIndex} className="hanjul-quote-text">“{HANJUL_QUOTES[quoteIndex]}”</p>
-          <div className="hanjul-quote-controls">
-            <span>{String(quoteIndex + 1).padStart(2, '0')} / {HANJUL_QUOTES.length}</span>
-            <button type="button" onClick={() => setQuoteIndex(i => (i + 1) % HANJUL_QUOTES.length)} aria-label="다음 문구">다음 문구 →</button>
-          </div>
-        </section>
 
-        {/* 1️⃣ 리뷰 작성 폼 */}
+              <button
+                type="button"
+                className={view === 'random' ? 'active' : ''}
+                onClick={() => setView('random')}
+              >
+                <Shuffle size={17} />
+                <span>랜덤 영화</span>
+              </button>
+
+              <button type="button" className={view === 'watchlist' ? 'active' : ''} onClick={() => setView('watchlist')}><Bookmark size={17} /><span>보고 싶어요</span></button>
+              <button type="button" className={view === 'stats' ? 'active' : ''} onClick={() => setView('stats')}><BarChart3 size={17} /><span>나의 기록</span></button>
+            </nav>
+
+            <section className="hanjul-quote-panel" aria-label="한줄 시네마 문구">
+              <span className="hanjul-quote-label">HANJUL · CINEMA NOTES</span>
+              <p key={quoteIndex} className="hanjul-quote-text">“{HANJUL_QUOTES[quoteIndex]}”</p>
+              <div className="hanjul-quote-controls">
+                <span>{String(quoteIndex + 1).padStart(2, '0')} / {HANJUL_QUOTES.length}</span>
+                <button type="button" onClick={() => setQuoteIndex(i => (i + 1) % HANJUL_QUOTES.length)} aria-label="다음 문구">다음 문구 →</button>
+              </div>
+            </section>
+
+          </>
+        )}
+
+        {/* 리뷰 작성 폼 */}
         {view === 'form' && (
           <div>
 
@@ -658,7 +790,7 @@ function App() {
             <div className="movie-search">
               <input
                 type="text"
-                placeholder="어떤 영화를 찾고 있나요? 🎬"
+                placeholder="어떤 영화를 찾고 있나요?"
                 value={movieQuery}
                 onChange={(e) => setMovieQuery(e.target.value)}
                 onKeyDown={(e) => {
@@ -926,7 +1058,7 @@ function App() {
                       4: '완전 추천해요!',
                       4.5: '정말 좋았어요!',
                       5: '인생 명작이에요!'
-                    })[rating] || '티켓을 눌러 평점을 남겨주세요 🎟️'}
+                    })[rating] || '티켓을 눌러 평점을 남겨주세요'}
                   </p>
                 </div>
 
@@ -937,9 +1069,10 @@ function App() {
                 </div>
 
                 <div className="form-group checkbox-group">
-                  <label className="checkbox-label">
+                  <label className="checkbox-label anonymous-option">
                     <input type="checkbox" checked={isAnonymous} onChange={(e) => setIsAnonymous(e.target.checked)} className="hanjul-checkbox" />
-                    🗝️ '익명 사용자'로 등록하기
+                    <UserRound size={19} strokeWidth={1.7} aria-hidden="true" />
+                    <span className="anonymous-copy"><strong>익명으로 작성하기</strong><small>리뷰에 닉네임을 표시하지 않습니다.</small></span>
                   </label>
                 </div>
 
@@ -948,8 +1081,13 @@ function App() {
               <div className="nav-wrapper"><span onClick={() => setView('list')} className="hanjul-nav-btn">다른 사람들의 리뷰 보러가기 →</span></div>
             </section>
 
-            {/*  2번 변경: 작성 폼 아래에 배치한 '오늘 뭐 보지? 랜덤 추천 룰렛' 카드 */}
+          </div>
+        )}
+
+        {view === 'random' && (
+          <div>
             <section id="roulette-section" className="hanjul-card text-center" style={{ marginTop: '20px', border: '1px solid var(--border)', background: 'var(--surface)' }}>
+
               <h3 style={{ margin: '0 0 10px 0', fontSize: '1.2rem', color: 'var(--accent)' }}>
                 <Shuffle size={20} style={{ verticalAlign: 'middle', marginRight: '8px' }} />
                 오늘 어떤 영화 볼지 고민되시나요? </h3>
@@ -990,7 +1128,25 @@ function App() {
 
         {/* 2️⃣ 인증(로그인 / 회원가입 등) */}
         {view === 'auth' && (
-          <section className="hanjul-card auth-card">
+          <section className="hanjul-card auth-card auth-polished">
+            <style>{`
+.auth-polished { max-width: 560px !important; margin: 28px auto !important; padding: clamp(20px, 4vw, 40px) !important; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif; }
+.auth-polished .form-group { margin-bottom: 18px; }
+.auth-polished .auth-form-title { margin: 22px 0 10px; font-size: 24px; }
+.auth-polished form > p { color: #a1a1aa; font-size: 14px; line-height: 1.6; margin: 0 0 24px; }
+.auth-polished .auth-code-row { display: flex; gap: 9px; align-items: stretch; }
+.auth-polished .auth-code-row .hanjul-input { flex: 1 1 0; min-width: 0; width: 0 !important; margin: 0 !important; box-sizing: border-box; }
+.auth-polished .auth-code-action { flex: 0 0 auto; border: 1px solid #ff474d; border-radius: 9px; color: #ff7378; background: transparent; padding: 0 14px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.auth-polished .auth-code-action:hover { background: rgba(255,71,77,.12); }
+.auth-polished .auth-code-action:focus-visible, .auth-polished .hanjul-nav-btn:focus-visible { outline: 2px solid #ff474d; outline-offset: 3px; }
+.auth-polished .auth-code-hint, .auth-polished .auth-code-success { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: #a1a1aa; }
+.auth-polished .auth-code-success { color: #34d399; }
+.auth-polished .nav-wrapper, .auth-polished .find-links-container { text-align: center; margin: 18px 0 0; font-family: inherit; font-size: 13px; color: #92929a; }
+.auth-polished .hanjul-nav-btn, .auth-polished .find-links-container span { font-family: inherit !important; font-size: 13px !important; font-weight: 500 !important; color: #a1a1aa !important; text-decoration: none !important; cursor: pointer; background: transparent !important; border: 0 !important; }
+.auth-polished .hanjul-nav-btn:hover, .auth-polished .find-links-container span:hover { color: #ff7378 !important; }
+.auth-polished .hanjul-btn { border-radius: 10px; }
+@media (max-width: 420px) { .auth-polished .auth-code-action { padding: 0 9px; font-size: 12px; } }
+            `}</style>
             <div className="auth-tabs">
               <span className={`auth-tab ${authMode === 'login' ? 'active' : ''}`} onClick={() => { setAuthMode('login'); setFindResult(''); }}>로그인</span>
               <span className={`auth-tab ${authMode === 'signup' ? 'active' : ''}`} onClick={() => { setAuthMode('signup'); setFindResult(''); }}>회원가입</span>
@@ -999,8 +1155,29 @@ function App() {
             {authMode === 'login' && (
               <form onSubmit={handleLogin}>
                 <div className="form-group"><label className="form-label">ID</label><input type="text" placeholder="아이디를 입력하세요." value={username} onChange={(e) => setUsername(e.target.value)} className="hanjul-input" required /></div>
-                <div className="form-group" style={{ position: 'relative' }}><label className="form-label">PASSWORD</label><input type={showLoginPassword ? "text" : "password"} placeholder="비밀번호를 입력하세요." value={password} onChange={(e) => setPassword(e.target.value)} className="hanjul-input" required /><button type="button" className="pwd-toggle-btn" onClick={() => setShowLoginPassword(!showLoginPassword)}>{showLoginPassword ? "👁️" : "🙈"}</button></div>
-                <button type="submit" className="hanjul-btn">로그인하고 리뷰 등록하기</button>
+                <div className="form-group" style={{ position: 'relative' }}>
+                  <label className="form-label">PASSWORD</label>
+                  <input
+                    type={showLoginPassword ? "text" : "password"}
+                    placeholder="비밀번호를 입력하세요."
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="hanjul-input"
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="pwd-toggle-btn"
+                    onClick={() => setShowLoginPassword(!showLoginPassword)}
+                    aria-label={showLoginPassword ? "비밀번호 숨기기" : "비밀번호 표시"}
+                  >
+                    {showLoginPassword ? (
+                      <EyeOff size={19} strokeWidth={1.8} color="#9ca3af" />
+                    ) : (
+                      <Eye size={19} strokeWidth={1.8} color="#9ca3af" />
+                    )}
+                  </button>
+                </div>                <button type="submit" className="hanjul-btn">로그인</button>
 
                 <div className="find-links-container">
                   <span onClick={() => { setAuthMode('findId'); setFindResult(''); setNickname(''); }}>아이디 찾기 </span> |
@@ -1015,77 +1192,115 @@ function App() {
                 <div className="form-group"><label className="form-label">CREATE ID</label><input type="text" placeholder="새로운 아이디를 입력하세요." value={username} onChange={(e) => setUsername(e.target.value)} className="hanjul-input" required /></div>
                 <div className="form-group">
                   <label className="form-label">EMAIL</label>
-                  <input
-                    type="email"
-                    placeholder="이메일을 입력하세요."
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="hanjul-input"
-                    required
-                  />
+                  <div className="auth-code-row">
+                    <input
+                      type="email"
+                      placeholder="이메일을 입력하세요."
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      className="hanjul-input"
+                      required
+                    />
+                    <button type="button" className="auth-code-action" onClick={handleSendEmailCode}>인증번호 발송</button>
+                  </div>
                 </div>
                 <div className="form-group">
                   <label className="form-label">EMAIL VERIFICATION CODE</label>
-                  <input
-                    type="text"
-                    placeholder="이메일로 받은 6자리 인증번호"
-                    value={verificationCode}
-                    onChange={(e) => setVerificationCode(e.target.value)}
-                    maxLength={6}
-                    inputMode="numeric"
-                    className="hanjul-input"
-                  />
+                  <div className="auth-code-row">
+                    <input
+                      type="text"
+                      placeholder="이메일로 받은 6자리 인증번호"
+                      value={verificationCode}
+                      onChange={(e) => setVerificationCode(e.target.value)}
+                      maxLength={6}
+                      inputMode="numeric"
+                      className="hanjul-input"
+                    />
+                    <button type="button" className="auth-code-action" onClick={handleVerifyEmailCode}>인증 확인</button>
+                  </div>
+                  {verifiedEmailKey && verifiedEmailKey === `${email.trim()}|${verificationCode.trim()}` ? (
+                    <p className="auth-code-success" role="status"><span aria-hidden="true">✓</span> 이메일 인증이 완료되었습니다.</p>
+                  ) : <p className="auth-code-hint">인증번호는 발송 후 5분간 유효합니다.</p>}
                 </div>
-                <button
-                  type="button"
-                  className="hanjul-btn"
-                  onClick={handleSendEmailCode}
-                >
-                  이메일 인증번호 발송
-                </button>
-                <button
-                  type="button"
-                  className="hanjul-btn"
-                  onClick={handleVerifyEmailCode}
-                >
-                  이메일 인증번호 확인
-                </button>
-                <div className="form-group" style={{ position: 'relative' }}><label className="form-label">CREATE PASSWORD</label><input type={showSignupPassword ? "text" : "password"} placeholder="새로운 비밀번호를 입력하세요." value={password} onChange={(e) => setPassword(e.target.value)} className="hanjul-input" required /><button type="button" className="pwd-toggle-btn" onClick={() => setShowSignupPassword(!showSignupPassword)}>{showSignupPassword ? "👁️" : "🙈"}</button></div>
-                <div className="form-group" style={{ position: 'relative' }}><label className="form-label">CREATE PASSWORD CHECK</label><input type={showSignupPasswordCheck ? "text" : "password"} placeholder="비밀번호를 한번 더 입력하세요." value={passwordCheck} onChange={(e) => setPasswordCheck(e.target.value)} className="hanjul-input" required /><button type="button" className="pwd-toggle-btn" onClick={() => setShowSignupPasswordCheck(!showSignupPasswordCheck)}>{showSignupPasswordCheck ? "👁️" : "🙈"}</button></div>
 
 
-                <button type="submit" className="hanjul-btn signup-btn">가입 완료하기 </button>
+                <div className="form-group" style={{ position: 'relative' }}>
+                  <label className="form-label">CREATE PASSWORD</label>
+                  <input type={showSignupPassword ? "text" : "password"} placeholder="새로운 비밀번호를 입력하세요." value={password} onChange={e => setPassword(e.target.value)} className="hanjul-input" autoComplete="new-password" required />
+                  <button type="button" className="pwd-toggle-btn" onClick={() => setShowSignupPassword(!showSignupPassword)} aria-label={showSignupPassword ? "비밀번호 숨기기" : "비밀번호 표시"}>
+                    {showSignupPassword ? <EyeOff size={19} strokeWidth={1.8} /> : <Eye size={19} strokeWidth={1.8} />}
+                  </button>
+                </div>
+
+                <div className="form-group" style={{ position: 'relative' }}>
+                  <label className="form-label">CREATE PASSWORD CHECK</label>
+                  <input
+                    type={showSignupPasswordCheck ? "text" : "password"}
+                    placeholder="비밀번호를 한번 더 입력하세요."
+                    value={passwordCheck}
+                    onChange={(e) => setPasswordCheck(e.target.value)}
+                    className="hanjul-input"
+                    required
+                  />
+                  <button
+                    type="button"
+                    className="pwd-toggle-btn"
+                    onClick={() => setShowSignupPasswordCheck(!showSignupPasswordCheck)}
+                    aria-label={showSignupPasswordCheck ? "비밀번호 숨기기" : "비밀번호 표시"}
+                  >
+                    {showSignupPasswordCheck ? (
+                      <EyeOff size={19} strokeWidth={1.8} color="#9ca3af" />
+                    ) : (
+                      <Eye size={19} strokeWidth={1.8} color="#9ca3af" />
+                    )}
+                  </button>
+                </div>
+
+                <button type="submit" className="hanjul-btn signup-btn">가입 완료하기</button>
               </form>
             )}
 
             {authMode === 'findId' && (
               <form onSubmit={handleFindId}>
-                <h3 className="auth-form-title"> 아이디 찾기</h3>
-                <div className="form-group"><label className="form-label">NICKNAME</label><input type="text" placeholder="가입하신 닉네임을 입력하세요." value={nickname} onChange={(e) => setNickname(e.target.value)} className="hanjul-input" required /></div>
-                <button type="submit" className="hanjul-btn">아이디 확인</button>
-                {findResult && <div className="find-result-box">{findResult}</div>}
-                <div className="nav-wrapper"><span onClick={() => { setAuthMode('login'); setFindResult(''); }} className="hanjul-nav-btn">로그인 화면으로 돌아가기</span></div>
-              </form>
-            )}
+                <h3 className="auth-form-title">아이디 찾기</h3>
 
-            {authMode === 'findPw' && (
-              <form onSubmit={handleFindPw}>
-                <h3 className="auth-form-title">비밀번호 찾기</h3>
+                <p>가입할 때 등록한 이메일로 아이디를 찾을 수 있습니다.</p>
 
                 <div className="form-group">
-                  <label className="form-label">ID</label>
+                  <label className="form-label">EMAIL</label>
+                  <div className="auth-code-row">
+                    <input
+                      type="email"
+                      placeholder="가입한 이메일을 입력하세요."
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      className="hanjul-input"
+                      required
+                    />
+                    <button type="button" className="auth-code-action" onClick={handleSendRecoveryCode}>인증번호 발송</button>
+                  </div>
+                </div>
+
+
+
+                <div className="form-group">
+                  <label className="form-label">VERIFICATION CODE</label>
                   <input
                     type="text"
-                    placeholder="아이디를 입력하세요."
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
+                    placeholder="6자리 인증번호"
+                    value={verificationCode}
+                    onChange={e => setVerificationCode(e.target.value)}
+                    maxLength={6}
+                    pattern="[0-9]{6}"
+                    inputMode="numeric"
                     className="hanjul-input"
                     required
                   />
+                  <p className="auth-code-hint">인증번호는 발송 후 5분간 유효합니다.</p>
                 </div>
 
                 <button type="submit" className="hanjul-btn">
-                  비밀번호 확인
+                  아이디 확인
                 </button>
 
                 {findResult && (
@@ -1094,11 +1309,12 @@ function App() {
 
                 <div className="nav-wrapper">
                   <span
+                    className="hanjul-nav-btn"
                     onClick={() => {
                       setAuthMode('login');
                       setFindResult('');
+                      setVerificationCode('');
                     }}
-                    className="hanjul-nav-btn"
                   >
                     로그인 화면으로 돌아가기
                   </span>
@@ -1106,79 +1322,242 @@ function App() {
               </form>
             )}
 
-            <div className="nav-wrapper"><span onClick={() => setView('form')} className="hanjul-nav-btn back-btn">← 뒤로가기 (취소)</span></div>
+            {authMode === 'findPw' && (
+              <form onSubmit={handleFindPw}>
+                <h3 className="auth-form-title">비밀번호 재설정</h3>
+
+                <p>이메일 인증을 통해 새로운 비밀번호를 설정하세요.</p>
+
+                <div className="form-group">
+                  <label className="form-label">EMAIL</label>
+                  <div className="auth-code-row">
+                    <input
+                      type="email"
+                      placeholder="가입한 이메일을 입력하세요."
+                      value={email}
+                      onChange={e => setEmail(e.target.value)}
+                      className="hanjul-input"
+                      required
+                    />
+                    <button type="button" className="auth-code-action" onClick={handleSendRecoveryCode}>인증번호 발송</button>
+                  </div>
+                </div>
+
+
+
+                <div className="form-group">
+                  <label className="form-label">VERIFICATION CODE</label>
+                  <input
+                    type="text"
+                    placeholder="6자리 인증번호"
+                    value={verificationCode}
+                    onChange={e => setVerificationCode(e.target.value)}
+                    maxLength={6}
+                    pattern="[0-9]{6}"
+                    inputMode="numeric"
+                    className="hanjul-input"
+                    required
+                  />
+                  <p className="auth-code-hint">인증번호는 발송 후 5분간 유효합니다.</p>
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">NEW PASSWORD</label>
+                  <input
+                    type="password"
+                    placeholder="새 비밀번호 (8자 이상)"
+                    value={newPassword}
+                    onChange={e => setNewPassword(e.target.value)}
+                    className="hanjul-input"
+                    autoComplete="new-password"
+                    minLength={8}
+                    required
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label">PASSWORD CHECK</label>
+                  <input
+                    type="password"
+                    placeholder="새 비밀번호 확인"
+                    value={newPasswordCheck}
+                    onChange={e => setNewPasswordCheck(e.target.value)}
+                    className="hanjul-input"
+                    autoComplete="new-password"
+                    minLength={8}
+                    required
+                  />
+                </div>
+
+                <button type="submit" className="hanjul-btn">
+                  비밀번호 변경
+                </button>
+
+                <div className="nav-wrapper">
+                  <span
+                    className="hanjul-nav-btn"
+                    onClick={() => {
+                      setAuthMode('login');
+                      setFindResult('');
+                      setVerificationCode('');
+                      setNewPassword('');
+                      setNewPasswordCheck('');
+                    }}
+                  >
+                    로그인 화면으로 돌아가기
+                  </span>
+                </div>
+              </form>
+            )}
+
+            <div className="nav-wrapper"><span onClick={() => setView('form')} className="hanjul-nav-btn back-btn">← 홈으로 돌아가기</span></div>
           </section>
         )}
 
         {/* 3️⃣ 마이페이지 화면 */}
         {view === 'mypage' && isLoggedIn && currentUser && (
-          <section className="hanjul-card mypage-card">
-            <h2 className="mypage-title">🎬 한줄 마이페이지</h2>
-            <div className="mypage-info-box">
-              <p><strong>아이디:</strong> {currentUser.id}</p>
-              <p><strong>현재 닉네임:</strong> {currentUser.nickname}</p>
-              {/*  1번 변경: 마이페이지 프로필 상세에 등급 명시 */}
-              <p><strong>현재 활동 등급:</strong> <span className="hanjul-rank-badge"><Cat size={19} /> {getHanjulBadge()}</span></p>
-              <p>
-                <strong>최근 변경 이력:</strong>{' '}
-                {currentUser.lastNicknameChangeDate
-                  ? new Date(currentUser.lastNicknameChangeDate).toLocaleDateString()
-                  : '없음 (즉시 변경 가능)'}
-              </p>
+          <section className="hanjul-card mypage-card account-settings">
+            <header className="account-heading">
+              <span>MY ACCOUNT</span>
+              <h2>계정 설정</h2>
+              <p>프로필 및 계정 정보를 관리하세요.</p>
+            </header>
+            <div className="account-panel">
+              <h3><UserRound size={20} /> 프로필 관리</h3>
+              <div className="account-profile">
+                <img src="/hanjul-mascot.png" alt="" />
+                <div><strong>{currentUser.nickname}</strong><p>{getHanjulBadge()}</p></div>
+              </div>
+              <dl className="account-details">
+                <div><dt>아이디</dt><dd>{currentUser.id}</dd></div>
+                <div><dt>최근 닉네임 변경</dt><dd>{currentUser.lastNicknameChangeDate ? new Date(currentUser.lastNicknameChangeDate).toLocaleDateString() : '변경 이력 없음'}</dd></div>
+              </dl>
+              <form onSubmit={handleChangeNickname}>
+                <label htmlFor="account-nickname">닉네임 변경</label>
+                <div className="account-inline">
+                  <input id="account-nickname" type="text" placeholder="새로운 닉네임 입력" value={newNickname} onChange={e => setNewNickname(e.target.value)} className="hanjul-input" />
+                  <button type="submit" className="account-button account-neutral">변경 저장</button>
+                </div>
+                <p className="account-hint">이 브라우저에서 30일마다 변경할 수 있습니다.</p>
+              </form>
             </div>
-
-            <form onSubmit={handleChangeNickname} className="password-change-form" style={{ marginBottom: '30px' }}>
-              <h3> 닉네임 변경 (30일마다 가능)</h3>
-              <div className="form-group">
-                <label className="form-label">NEW NICKNAME</label>
-                <input type="text" placeholder="새로운 닉네임 입력" value={newNickname} onChange={(e) => setNewNickname(e.target.value)} className="hanjul-input" />
-              </div>
-              <button type="submit" className="hanjul-btn text-sm" style={{ background: '#00e676', color: '#fff' }}>
-                닉네임 변경 저장하기 🔄
-              </button>
-            </form>
-
-            <form onSubmit={handleChangePassword} className="password-change-form">
-              <h3> 비밀번호 변경</h3>
-              <div className="form-group">
-                <label className="form-label">NEW PASSWORD</label>
-                <input type="password" placeholder="새 비밀번호" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} className="hanjul-input" />
-              </div>
-              <div className="form-group">
-                <label className="form-label">CONFIRM NEW PASSWORD</label>
-                <input type="password" placeholder="새 비밀번호 확인" value={newPasswordCheck} onChange={(e) => setNewPasswordCheck(e.target.value)} className="hanjul-input" />
-              </div>
-              <button type="submit" className="hanjul-btn text-sm">비밀번호 변경하기</button>
-            </form>
-
-            <div className="withdrawal-zone">
-              <h3> 위험 지대</h3>
-              <p>이 브라우저의 계정 정보가 삭제되며, 서버에 작성된 리뷰는 남아 있습니다.</p>
-              <button onClick={handleWithdrawal} className="withdrawal-btn">회원 탈퇴하기 </button>
+            <div className="account-panel">
+              <h3><LockKeyhole size={20} /> 비밀번호 변경</h3>
+              <p className="account-hint">현재 이 기능은 브라우저 정보만 변경합니다. 서버 비밀번호는 로그인 화면의 비밀번호 찾기를 이용하세요.</p>
+              <form onSubmit={handleChangePassword}>
+                <label htmlFor="account-password">새 비밀번호</label>
+                <div className="account-password-field">
+                  <input id="account-password" type={showAccountPassword ? 'text' : 'password'} autoComplete="new-password" placeholder="새 비밀번호 입력" value={newPassword} onChange={e => setNewPassword(e.target.value)} className="hanjul-input" />
+                  <button type="button" onClick={() => setShowAccountPassword(v => !v)} aria-label={showAccountPassword ? '비밀번호 숨기기' : '비밀번호 표시'}>{showAccountPassword ? <EyeOff size={19} /> : <Eye size={19} />}</button>
+                </div>
+                <label htmlFor="account-password-check">새 비밀번호 확인</label>
+                <div className="account-password-field">
+                  <input id="account-password-check" type={showAccountPasswordCheck ? 'text' : 'password'} autoComplete="new-password" placeholder="새 비밀번호 확인" value={newPasswordCheck} onChange={e => setNewPasswordCheck(e.target.value)} className="hanjul-input" />
+                  <button type="button" onClick={() => setShowAccountPasswordCheck(v => !v)} aria-label={showAccountPasswordCheck ? '비밀번호 숨기기' : '비밀번호 표시'}>{showAccountPasswordCheck ? <EyeOff size={19} /> : <Eye size={19} />}</button>
+                </div>
+                <div className="account-actions"><button type="submit" className="account-button account-primary">비밀번호 변경</button></div>
+              </form>
             </div>
-
-            <div className="nav-wrapper"><span onClick={() => setView('form')} className="hanjul-nav-btn back-btn">← 홈으로 가기</span></div>
+            <div className="account-panel">
+              <h3><ShieldAlert size={20} /> 계정 관리</h3>
+              <div className="account-inline account-danger-row">
+                <div><strong>브라우저 계정 정보 삭제</strong><p className="account-hint">서버 계정과 작성한 리뷰는 삭제되지 않습니다.</p></div>
+                <button type="button" onClick={handleWithdrawal} className="account-button account-danger">정보 삭제</button>
+              </div>
+            </div>
+            <button type="button" className="account-back" onClick={() => setView('form')}>← 홈으로 돌아가기</button>
           </section>
         )}
 
         {/* 4️⃣ 리뷰 피드 목록 및 댓글 */}
         {view === 'watchlist' && (
-          <section className="hanjul-card">
-            <h2>보고 싶은 영화</h2>
-            <p>영화 검색 결과에서 북마크한 작품을 모아볼 수 있어요.</p>
-            <input className="hanjul-input" placeholder="저장한 영화 검색" value={watchlistQuery} onChange={e => setWatchlistQuery(e.target.value)} />
-            <div className="hanjul-watchlist-grid">
-              {watchlist.filter(m => currentUser && m.owner === currentUser.id && m.title.toLowerCase().includes(watchlistQuery.toLowerCase())).map(m => (
-                <article className="hanjul-watchlist-item" key={`${m.owner}-${m.id ?? m.title}`}>
-                  {m.poster_path && <img src={`https://image.tmdb.org/t/p/w200${m.poster_path}`} alt="" />}
-                  <strong>{m.title}</strong>
-                  <button type="button" onClick={() => setSelectedMovie(m)}>영화 정보</button>
-                  <button type="button" onClick={() => toggleWatchlist(m)}>저장 해제</button>
+          <section className="hanjul-card watchlist-page">
+            <div className="watchlist-header">
+              <span className="watchlist-label">MY WATCHLIST</span>
+              <h2>보고 싶은 영화</h2>
+              <p>언젠가 만나고 싶은 영화들을 한곳에.</p>
+              <span className="watchlist-count">
+                {watchlist.filter(m =>
+                  currentUser && m.owner === currentUser.id
+                ).length}개의 영화
+              </span>
+            </div>
+
+            <div className="watchlist-search">
+              <Search size={18} />
+              <input
+                placeholder="저장한 영화 검색"
+                value={watchlistQuery}
+                onChange={e => setWatchlistQuery(e.target.value)}
+              />
+            </div>
+
+            <div className="watchlist-collection">
+              {watchlist.filter(m =>
+                currentUser &&
+                m.owner === currentUser.id &&
+                m.title.toLowerCase().includes(watchlistQuery.toLowerCase())
+              ).map(m => (
+                <article
+                  className="watchlist-movie-card"
+                  key={`${m.owner}-${m.id ?? m.title}`}
+                >
+                  <div
+                    className="watchlist-poster"
+                    onClick={() => setSelectedMovie(m)}
+                  >
+                    {m.poster_path ? (
+                      <img
+                        src={`https://image.tmdb.org/t/p/w200${m.poster_path}`}
+                        alt={m.title}
+                      />
+                    ) : (
+                      <Clapperboard size={40} />
+                    )}
+                  </div>
+
+                  <div className="watchlist-movie-info">
+                    <strong>{m.title}</strong>
+                    <button
+                      type="button"
+                      className="watchlist-detail-btn"
+                      onClick={() => setSelectedMovie(m)}
+                    >
+                      영화 정보 보기
+                    </button>
+                    <button
+                      type="button"
+                      className="watchlist-remove-btn"
+                      onClick={() => toggleWatchlist(m)}
+                    >
+                      <Bookmark size={14} />
+                      저장 해제
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
+
+            {!watchlist.some(m =>
+              currentUser &&
+              m.owner === currentUser.id &&
+              m.title.toLowerCase().includes(watchlistQuery.toLowerCase())
+            ) && (
+                <div className="watchlist-empty">
+                  <Bookmark size={40} />
+                  <h3>아직 표시할 영화가 없어요.</h3>
+                  <p>보고 싶은 영화를 나만의 컬렉션에 담아보세요.</p>
+                  <button
+                    className="hanjul-btn"
+                    onClick={() => setView('form')}
+                  >
+                    영화 탐색하기
+                  </button>
+                </div>
+              )}
           </section>
         )}
+
         {view === 'stats' && (
           <section className="hanjul-card">
             <h2>나의 영화 기록</h2>
@@ -1202,7 +1581,7 @@ function App() {
             {/* 명예의 전당 존 (TOP 3) */}
             {topReviews.length > 0 && searchQuery === '' && (
               <div className="honor-container">
-                <h3 className="honor-header">🏆 이번 주 한줄 Pick (인기 한줄평)</h3>
+                <h3 className="honor-header"><Trophy size={20} aria-hidden="true" /> 이번 주 한줄 Pick (인기 한줄평)</h3>
                 <div className="honor-grid">
                   {topReviews.map((r, idx) => (
                     <div key={`honor-${r.id}`} className="honor-card">
@@ -1223,7 +1602,7 @@ function App() {
             {isLoggedIn && (
               <div className="feed-filter-container">
                 <button className={`filter-tab-btn ${filterMode === 'all' ? 'active' : ''}`} onClick={() => setFilterMode('all')}> 전체 리뷰 보기</button>
-                <button className={`filter-tab-btn ${filterMode === 'mine' ? 'active' : ''}`} onClick={() => setFilterMode('mine')}>🎬 내가 쓴 한줄평만</button>
+                <button className={`filter-tab-btn ${filterMode === 'mine' ? 'active' : ''}`} onClick={() => setFilterMode('mine')}><Clapperboard size={16} aria-hidden="true" /> 내가 쓴 한줄평만</button>
               </div>
             )}
 
@@ -1234,16 +1613,16 @@ function App() {
                 <option value="latest"> 최근 등록 순</option>
                 <option value="likes"> 좋아요 많은 순</option>
                 <option value="dislikes"> 싫어요 많은 순</option>
-                <option value="5">🎟️ 5점 평점만</option>
-                <option value="4">🎟️ 4점 평점만</option>
-                <option value="3">🎟️ 3점 평점만</option>
-                <option value="2">🎟️ 2점 평점만</option>
-                <option value="1">🎟️ 1점 평점만</option>
+                <option value="5">5점 평점만</option>
+                <option value="4">4점 평점만</option>
+                <option value="3">3점 평점만</option>
+                <option value="2">2점 평점만</option>
+                <option value="1">1점 평점만</option>
               </select>
             </div>
 
             {displayedReviews.length === 0 ? (
-              <div className="empty-msg">조건에 맞는 영화 한줄평이 없어요. 🎬</div>
+              <div className="empty-msg">조건에 맞는 영화 한줄평이 없어요.</div>
             ) : (
               <div className="review-list">
                 {displayedReviews.map((r) => (
@@ -1273,12 +1652,64 @@ function App() {
                     </div>
 
                     <div className="comment-section">
-                      {r.comments && r.comments.map((c, idx) => (
-                        <div key={idx} className="comment-item">
-                          <span className="comment-author">{c.author}:</span>
-                          <span className="comment-text">{c.text}</span>
-                        </div>
-                      ))}
+                      {(r.comments || [])
+                        .filter(c => c.parentId == null)
+                        .map(c => (
+                          <div key={c.id} style={{ marginBottom: '16px' }}>
+                            <div className="comment-item">
+                              <span className="comment-author">{c.author}:</span>
+                              <span className="comment-text">{c.text}</span>
+                            </div>
+
+                            {(r.comments || [])
+                              .filter(reply => reply.parentId === c.id)
+                              .map(reply => (
+                                <div
+                                  key={reply.id}
+                                  className="comment-item"
+                                  style={{
+                                    marginLeft: '24px',
+                                    marginTop: '8px',
+                                    borderLeft: '2px solid #d1d5db',
+                                    paddingLeft: '12px'
+                                  }}
+                                >
+                                  <span className="comment-author">
+                                    ↳ {reply.author}:
+                                  </span>
+                                  <span className="comment-text">
+                                    {reply.text}
+                                  </span>
+                                </div>
+                              ))}
+
+                            {isLoggedIn && (
+                              <div style={{
+                                marginLeft: '24px',
+                                marginTop: '8px',
+                                display: 'flex',
+                                gap: '8px'
+                              }}>
+                                <input
+                                  type="text"
+                                  placeholder="답글을 남겨보세요."
+                                  className="comment-input"
+                                  value={commentInputs[`reply-${c.id}`] || ''}
+                                  onChange={e => setCommentInputs(prev => ({
+                                    ...prev,
+                                    [`reply-${c.id}`]: e.target.value
+                                  }))}
+                                />
+                                <button
+                                  className="comment-btn"
+                                  onClick={() => handleAddComment(r.id, c.id)}
+                                >
+                                  답글
+                                </button>
+                              </div>
+                            )}
+                          </div>
+                        ))}
                       <div className="comment-form">
                         <input type="text" placeholder={isLoggedIn ? "한줄평에 댓글을 달아보세요!" : "댓글을 쓰려면 로그인해주세요."} disabled={!isLoggedIn} value={commentInputs[r.id] || ''} onChange={(e) => setCommentInputs({ ...commentInputs, [r.id]: e.target.value })} className="comment-input" />
                         <button onClick={() => handleAddComment(r.id)} disabled={!isLoggedIn} className="comment-btn">게시</button>
@@ -1293,38 +1724,41 @@ function App() {
       </div>
 
       {/* 모바일 하단 내비게이션 */}
-      <nav className="mobile-bottom-nav" aria-label="모바일 메뉴">
-        <button
-          type="button"
-          className={view === 'form' ? 'active' : ''}
-          onClick={() => setView('form')}
-        >
-          <House size={20} /> 홈
-        </button>
+      {view !== 'auth' && (
+        <nav className="mobile-bottom-nav" aria-label="모바일 메뉴">
+          <button
+            type="button"
+            className={view === 'form' ? 'active' : ''}
+            onClick={() => setView('form')}
+          >
+            <House size={20} /> 홈
+          </button>
 
-        <button
-          type="button"
-          className={view === 'list' ? 'active' : ''}
-          onClick={() => setView('list')}
-        >
-          <Clapperboard size={20} /> 리뷰
-        </button>
+          <button
+            type="button"
+            className={view === 'list' ? 'active' : ''}
+            onClick={() => setView('list')}
+          >
+            <Clapperboard size={20} /> 리뷰
+          </button>
 
-        <button
-          type="button"
-          className={view === 'mypage' || view === 'auth' ? 'active' : ''}
-          onClick={() => {
-            if (isLoggedIn) {
-              setView('mypage');
-            } else {
-              setView('auth');
-              setAuthMode('login');
-            }
-          }}
-        >
-          <UserRound size={20} /> 마이
-        </button>
-      </nav>
+          <button
+            type="button"
+            className={view === 'mypage' || view === 'auth' ? 'active' : ''}
+            onClick={() => {
+              if (isLoggedIn) {
+                setView('mypage');
+              } else {
+                setView('auth');
+                setAuthMode('login');
+              }
+            }}
+          >
+            <UserRound size={20} /> 마이
+          </button>
+        </nav>
+
+      )}
 
       {/* 영화 상세 정보 */}
       {selectedMovie && (
@@ -1362,3 +1796,6 @@ function App() {
 }
 
 export default App;
+
+
+

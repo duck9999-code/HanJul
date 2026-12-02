@@ -9,9 +9,8 @@ import org.springframework.web.client.RestClient;
 @RestController
 @RequestMapping("/api/movies")
 @CrossOrigin(origins = {
-    "http://localhost:3000",
-    "http://localhost:3001",
-    "https://hanjul-1.onrender.com"
+        "http://localhost:3000",
+        "https://hanjul-1.onrender.com"
 })
 public class MovieController {
 

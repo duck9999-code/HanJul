@@ -1,3 +1,18 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* 한줄 새로운 디자인 */
 /* 라이트 모드 */
 :root {
@@ -1438,3 +1453,232 @@
 .reaction-container .react-btn.dislike-btn svg { color:#a5a5b0; }
 @media(max-width:768px) { .hanjul-menu { gap:5px; } .hanjul-menu button { flex:1 1 29%; font-size:12px; padding:10px 7px; } .hanjul-quote-panel { padding:20px 14px 14px; } .hanjul-header .user-badge { max-width:200px; flex-wrap:wrap; } }
 @media(prefers-reduced-motion:reduce) { .hanjul-quote-text { animation:none; } }
+
+/* 보고 싶어요 페이지 */
+
+.watchlist-page {
+  padding: 32px;
+  border-radius: 24px;
+}
+
+.watchlist-header {
+  padding: 24px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.watchlist-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #9ca3af;
+}
+
+.watchlist-header h2 {
+  font-size: 30px;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.watchlist-header p {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.watchlist-count {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 14px;
+  background: rgba(128, 128, 128, 0.12);
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.watchlist-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #9ca3af;
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+
+.watchlist-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+}
+
+.watchlist-collection {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 22px;
+}
+
+.watchlist-movie-card {
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.watchlist-movie-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.watchlist-poster {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(128, 128, 128, 0.12);
+  cursor: pointer;
+}
+
+.watchlist-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s;
+}
+
+.watchlist-movie-card:hover img {
+  transform: scale(1.04);
+}
+
+.watchlist-movie-info {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.watchlist-movie-info strong {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.watchlist-detail-btn,
+.watchlist-remove-btn {
+  padding: 9px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.watchlist-detail-btn {
+  background: #374151;
+  color: white;
+}
+
+.watchlist-remove-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgba(128, 128, 128, 0.1);
+  color: inherit;
+}
+
+.watchlist-remove-btn:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.watchlist-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #9ca3af;
+}
+
+.watchlist-empty h3 {
+  margin: 18px 0 10px;
+}
+
+.watchlist-empty button {
+  margin-top: 24px;
+}
+
+@media (max-width: 600px) {
+  .watchlist-page {
+    padding: 18px;
+  }
+
+  .watchlist-collection {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+/* 인증 화면 및 공통 아이콘 마감 */
+.hanjul-body.hanjul-auth-view { padding: 32px 16px 48px; box-sizing: border-box; }
+.hanjul-auth-view .hanjul-container { max-width: 560px; }
+.auth-brand { display:flex; align-items:center; justify-content:center; gap:10px; margin: 8px auto 24px; border:0; background:none; color:var(--text); font-family:inherit; font-size:30px; font-weight:800; letter-spacing:-1.5px; cursor:pointer; }
+.auth-brand svg { color:var(--accent); }
+.hanjul-auth-view .auth-polished { width:100%; margin:0 auto !important; border-radius:18px; }
+.auth-polished .auth-tabs { display:flex; gap:0; border-bottom:1px solid var(--border); margin-bottom:24px; }
+.auth-polished .auth-tab { flex:1; text-align:center; font-family:inherit !important; font-size:16px !important; font-weight:650 !important; color:var(--muted) !important; text-shadow:none !important; padding:12px 0; border-bottom:2px solid transparent !important; cursor:pointer; }
+.auth-polished .auth-tab.active { color:var(--accent) !important; border-bottom-color:var(--accent) !important; }
+.auth-polished .auth-tab::after { display:none !important; }
+.auth-polished .hanjul-btn { background:var(--accent) !important; background-image:none !important; color:#fff !important; font-family:inherit !important; box-shadow:none !important; }
+.auth-polished .hanjul-input { box-sizing:border-box; min-height:46px; }
+.auth-polished .form-group:has(.pwd-toggle-btn) .hanjul-input { padding-right:48px; }
+.auth-polished .pwd-toggle-btn { position:absolute; top:auto !important; right:12px; bottom:0; height:46px; width:32px; transform:none !important; display:grid; place-items:center; padding:0; border:0; background:transparent; color:var(--muted); cursor:pointer; }
+.auth-brand:focus-visible, .auth-polished .pwd-toggle-btn:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.checkbox-group:has(.anonymous-option) { text-align:left; }
+.checkbox-label.anonymous-option { display:flex; align-items:center; gap:12px; padding:15px 16px; border:1px solid var(--border); border-radius:12px; font-family:inherit !important; color:var(--text); cursor:pointer; text-align:left; }
+.anonymous-option .hanjul-checkbox { flex:0 0 auto; width:18px; height:18px; margin:0; accent-color:var(--accent); }
+.anonymous-option > svg { flex-shrink:0; color:var(--muted); }
+.anonymous-copy { display:flex; flex-direction:column; gap:4px; }
+.anonymous-copy strong { font-size:14px; font-weight:600; }
+.anonymous-copy small { font-size:12px; color:var(--muted); font-weight:400; line-height:1.5; }
+.anonymous-option:has(input:checked) { border-color:var(--accent); }
+.review-rating, .honor-header, .mypage-title, .filter-tab-btn { font-family:inherit !important; }
+.review-rating, .honor-header, .mypage-title { display:flex; align-items:center; gap:7px; }
+.review-rating svg, .honor-header svg { color:var(--accent); flex-shrink:0; }
+.filter-tab-btn svg { vertical-align:middle; margin-right:5px; }
+@media(max-width:480px) { .hanjul-body.hanjul-auth-view { padding:20px 12px 32px; } .auth-brand { margin-bottom:18px; } }
+
+
+/* 한줄 계정 설정 — 마이페이지 전용 */
+.hanjul-body .account-settings { max-width: 760px; width:100%; box-sizing:border-box; margin:32px auto; padding:0; background:transparent !important; border:0; box-shadow:none; text-align:left; }
+.account-settings, .account-settings * { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif !important; letter-spacing:normal; text-shadow:none; box-sizing:border-box; }
+.account-heading { margin:0 0 24px; }
+.account-heading > span { color:var(--accent); font-size:11px; font-weight:750; letter-spacing:2px; }
+.account-heading h2 { color:var(--text); font-size:30px; font-weight:750; margin:10px 0 8px; }
+.account-heading p { color:var(--muted); font-size:14px; margin:0; }
+.account-panel { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:24px; margin-bottom:16px; }
+.account-panel h3 { display:flex; align-items:center; gap:10px; color:var(--text); font-size:17px; font-weight:700; margin:0 0 20px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.account-panel h3 svg { color:var(--muted); }
+.account-profile { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+.account-profile img { width:60px; height:60px; object-fit:contain; }
+.account-profile strong { font-size:18px; color:var(--text); }
+.account-profile p { color:#f6a5ae; font-size:13px; margin:5px 0 0; }
+.account-details { margin:0 0 20px; }
+.account-details > div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); font-size:13px; }
+.account-details dt { color:var(--muted); }
+.account-details dd { margin:0; color:var(--text); overflow-wrap:anywhere; text-align:right; }
+.account-panel label { display:block; font-size:14px; color:var(--text); font-weight:600; margin:16px 0 8px; }
+.account-inline { display:flex; align-items:center; gap:10px; }
+.account-inline > input, .account-danger-row > div { flex:1; min-width:0; }
+.account-settings .hanjul-input { width:100%; min-height:46px; padding:12px 14px; font-size:14px; border-radius:9px; background:var(--bg); margin:0; }
+.account-settings .account-button { width:auto; flex-shrink:0; min-height:42px; padding:10px 16px; border:1px solid transparent; border-radius:9px; font-size:13px; font-weight:650; cursor:pointer; background-image:none; box-shadow:none; white-space:nowrap; }
+.account-neutral { background:#f2f2f2; color:#171717; }
+.account-primary { background:#d9363b; color:white; }
+.account-settings .account-danger { background:transparent; border-color:#a95457; color:#ff8b8b; }
+.account-button:hover { filter:brightness(.9); }
+.account-hint { font-size:12px; line-height:1.65; color:var(--muted); margin:8px 0 0; }
+.account-password-field { position:relative; }
+.account-password-field .hanjul-input { padding-right:48px; }
+.account-password-field button { position:absolute; top:0; right:6px; height:100%; width:38px; display:grid; place-items:center; background:none; color:var(--muted); border:0; cursor:pointer; padding:0; }
+.account-actions { display:flex; justify-content:flex-end; margin-top:20px; }
+.account-back { display:block; margin:24px auto 0; padding:10px; background:none; border:0; color:var(--muted); cursor:pointer; font-size:14px; }
+.account-settings button:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+@media(max-width:480px) { .account-panel { padding:18px; } .account-heading h2 { font-size:25px; } .account-danger-row { flex-wrap:wrap; } .account-danger-row > div { flex-basis:100%; } }

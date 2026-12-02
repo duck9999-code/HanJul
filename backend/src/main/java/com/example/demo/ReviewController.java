@@ -2,36 +2,53 @@ package com.example.demo;
 
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import java.util.Map;
+import java.util.LinkedHashMap;
 
 @RestController
 @RequestMapping("/api/reviews")
 @CrossOrigin(origins = {
-    "http://localhost:3000",
-    "http://localhost:3001",
-    "https://hanjul-1.onrender.com"
+        "http://localhost:3000",
+        "https://hanjul-1.onrender.com"
 })
 public class ReviewController {
 
     private final ReviewRepository reviewRepository;
+    private final CommentRepository commentRepository;
 
-    public ReviewController(ReviewRepository reviewRepository) {
+    public ReviewController(
+            ReviewRepository reviewRepository,
+            CommentRepository commentRepository
+    ) {
         this.reviewRepository = reviewRepository;
+        this.commentRepository = commentRepository;
     }
 
-    // 전체 리뷰 조회 (GET)
     @GetMapping
-    public List<Review> getReviews() {
-        return reviewRepository.findAll();
+    public List<Map<String, Object>> getReviews() {
+        return reviewRepository.findAll().stream().map(review -> {
+            Map<String, Object> data = new LinkedHashMap<>();
+
+            data.put("id", review.getId());
+            data.put("title", review.getTitle());
+            data.put("review", review.getReview());
+            data.put("rating", review.getRating());
+            data.put("author", review.getAuthor());
+            data.put("platform", review.getPlatform());
+            data.put("likesCount", review.getLikesCount());
+            data.put("dislikesCount", review.getDislikesCount());
+            data.put("comments",
+                    commentRepository.findByReviewIdOrderByIdAsc(review.getId()));
+
+            return data;
+        }).toList();
     }
 
-    // 리뷰 등록 및 수정 (POST) -
     @PostMapping
     public Review saveOrUpdateReview(@RequestBody Review review) {
-        // JPA의 save는 id가 null이면 INSERT, id가 이미 존재하면 UPDATE를 수행합니다!
         return reviewRepository.save(review);
     }
 
-    // 리뷰 삭제 (DELETE)
     @DeleteMapping("/{id}")
     public String deleteReview(@PathVariable Long id) {
         reviewRepository.deleteById(id);
